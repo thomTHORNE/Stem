@@ -8,6 +8,54 @@ Each is stated as a rule, followed by the cost it prevents, followed by a line s
 
 ---
 
+## Origin never changes
+
+Who a thought came from is a fact, and no later action rewrites it.
+
+If origin could be edited away, you would slowly lose track of which thoughts were yours, and no single edit would be the one that did it.
+
+> In practice: a contribution still reads as a contribution after you have edited every word of it.
+
+*Derives from: Ownership.*
+
+---
+
+## Some acts are only yours
+
+AI can work beside you, but settling things is up to you.
+
+A matter you find closed, without having closed it, is a decision taken from you. You would have to reopen it to know what you think.
+
+> In practice: AI can answer in a conversation on a board. Only you resolve it.
+
+*Derives from: Ownership.*
+
+---
+
+## Changes from outside wait for you
+
+What arrives from elsewhere gives way to what you are doing, arrives whole, and can be taken back.
+
+A board that shifts under your hands takes your attention from the thought you were holding to the software that moved it.
+
+> In practice: while you are working on a block, a change to it waits. Where both of you changed the same thing, yours holds. The change lands completely or not at all, and one undo takes it back.
+
+*Derives from: Ownership.*
+
+---
+
+## AI's work is visible
+
+You can always see what an AI did to a board, and undo it.
+
+A board that changes without you knowing what changed, or who changed it, is a board you stop trusting. You would have to check your own thinking for someone else's hand.
+
+> In practice: an AI's edit to a contribution leaves a trace you can undo. A change to something you authored waits for your approval.
+
+*Derives from: Ownership.*
+
+---
+
 ## The tool must disappear
 
 If an action requires deciding *how* to do it, the design has failed. Pen and paper puts no distance between a thought and its mark, and that is the measure.
@@ -17,30 +65,6 @@ A decision the user has to make about the software is a decision they are not ma
 > In practice: there is one way to draw a line, and it is: draw a line.
 
 *Derives from: The problem; Messiness is honest.*
-
----
-
-## No aiming
-
-Nothing important requires hitting a small target. Whole objects are targets; handles, grips, and resize dots are not how anything is done by default.
-
-Aiming is a tax charged on every operation, and it is paid with the hand rather than the mind, which is why it breaks a train of thought so reliably. A fingertip is larger than any handle, so the rule holds on touch with more force, not less.
-
-> In practice: an object is picked up anywhere on it, never by its edge or corner.
-
-*Derives from: Messiness is honest.*
-
----
-
-## Every input reaches everything
-
-Every operation can be done through the input the device has. Where there is a keyboard, every operation has a keyboard path, and the pointer is for making marks, not for operating the software. Where there is only touch, nothing is missing.
-
-Travelling to a control and back takes the hand off the work, and the attention goes with it. A capability that exists on one device and not another costs more: the user has to remember where they are before they can think.
-
-> In practice: with a keyboard attached, two objects on opposite sides of a large board are connected without the pointer crossing it. The same two can be connected on a phone.
-
-*Derives from: Messiness is honest.*
 
 ---
 
@@ -56,6 +80,30 @@ Software that tidies as you go is software that interrupts. A hand-drawn box tha
 
 ---
 
+## Dropped is not deleted
+
+A thought you turn away from stays where it was, visibly dropped. Dropping a thought is a decision in and of itself, and is thus valuable.
+
+Tidying away the dead ends removes the part that shows how you got there.
+
+> In practice: a dropped thought fades and stays on the board, among the thoughts it led to.
+
+*Derives from: Messiness is honest; Growing with the thought.*
+
+---
+
+## A thought is never lost
+
+Once a thought is down, no failure takes it away. When Stem can't keep it, it says so at once.
+
+A thought you trusted Stem to hold can't be had again the same way. If you doubt that it was kept, you start keeping copies, and that is administration.
+
+> In practice: the connection drops and you carry on. When it returns, your work is there. If two devices changed the same board, neither one's thoughts disappear.
+
+*Derives from: Messiness is honest; Scope.*
+
+---
+
 ## Constraint over configuration
 
 The board offers few choices and nothing to configure. What can be configured is configured off the board, before it is needed there.
@@ -68,12 +116,48 @@ Constraint is not a limitation to work around. It removes a decision from every 
 
 ---
 
-## A response reads as a response
+## Structure never owns the thought
 
-What an AI or Stem contributes is recognisable as a response wherever it appears. It never carries the significance, the priority, or the actions that belong to the user's own thoughts, in how it looks or in how it behaves.
+You group what already exists, and undoing the grouping gives everything back.
 
-Fluent text set beside rough thinking reads as more finished, and finished reads as more correct. Give it the same weight on the page and the user gradually loses track of which thoughts were theirs.
+A structure that owns its contents makes you decide where a thought belongs before you have it, and can take the thought with it when it goes.
 
-> In practice: a response cannot be edited into a thought. The user restates it in their own words, and the restatement is theirs.
+> In practice: a thought exists first and is grouped later. It can leave the group at any time, and both stay intact.
 
-*Derives from: Ownership; Thinking about thinking.*
+*Derives from: Growing with the thought.*
+
+---
+
+## Looking never changes the work
+
+How you view a board is yours alone, and nothing you do to see better is written into it.
+
+If looking left a mark, you would have to be careful while you look around, and you would look less.
+
+> In practice: narrowing a board to what is in focus, or folding part of it away, leaves the board itself exactly as it was.
+
+*Derives from: Finding your way.*
+
+---
+
+## Nothing hides silently
+
+When Stem shows less, it shows that it does.
+
+Believing you see everything when you do not is worse than seeing less. You draw conclusions from a board that is not the one you have.
+
+> In practice: a view that leaves something out always says so, and says what it is showing.
+
+*Derives from: Finding your way.*
+
+---
+
+## One place to ask, one key to act
+
+There is a single place to do, find or show anything, and it behaves the same every time.
+
+Functions spread across the software have to be remembered, and remembering where the tool keeps things is not thinking.
+
+> In practice: you press one key and say what you want. The same words lead to the same place, and a half-typed word never changes the board.
+
+*Derives from: Finding your way; Messiness is honest.*
