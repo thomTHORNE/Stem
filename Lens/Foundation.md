@@ -8,7 +8,7 @@ This document is the reason Stem is shaped the way it is. The principles, the fe
 
 Stem keeps the whole path of a thought, not just where it ended up.
 
-Stem is a personal tool for thinking. You put a thought down the moment you have it, in whatever shape it arrives — a sketch, a sentence, a half-formed question — and Stem keeps it in that shape. When a thought grows, Stem gives it a structure to grow into. When you need it again, you ask for it. And because the whole path is kept, you can look back at how you got somewhere, not only at where you arrived.
+Stem is a personal tool for thinking. You put a thought down the moment you have it, and when it grows, Stem gives it a structure to grow into. The path stays on the board: what you tried, what you dropped and what led where. So you can look back at how you got somewhere, not only at where you arrived.
 
 ---
 
@@ -30,17 +30,17 @@ Each pillar is one thing Stem does differently from the tools described above: w
 
 ### Ownership
 
-Your thinking is the most important thing in Stem. Every other part of the system — search, AI, cognition blocks, integrations — exists to serve it and never competes with it for significance.
+Your thinking is the most important thing in Stem. Every other part of it exists to serve your thinking and never competes with it for significance.
 
-**Original means written in Stem.** A thought is yours when it was written or drawn in Stem, and moving it anywhere within Stem keeps it yours. Everything that arrives from elsewhere is a reference: an AI response, a pasted paragraph, content shown through an integration. That includes your own writing pasted from another tool. Stem cannot verify where outside text came from, so it does not try. Original is a fact Stem knows, never a claim anyone makes.
+**Origin is a fact.** What you write in Stem is authored, and yours. What an AI adds is a contribution. Stem knows which is which from the moment a thought appears, and nothing changes it afterwards. A contribution stays one whatever you edit on it, so it can never be mistaken for yours.
 
-**References are quoted, not edited.** A reference is read-only. To make its content yours, you restate it in your own words, and the restatement is original. There is no other way for a reference to become yours.
+**The board is yours.** You can edit anything on it. AI edits contributions freely and leaves a trace you can undo. To change what you authored, it asks for your approval.
 
-**AI responds; it does not author.** AI helps you recall what you have written and lets you talk a topic through. Its words always read as responses. The parts of Stem that carry significance, priority, and action belong to you, and nothing in how AI output looks or behaves borrows from them. AI content cannot be mistaken for yours, by design or by accident.
+**AI is a collaborator.** It can take most of the actions you can, and what it does is always visible. Settling things stays with you.
 
-**Nothing leaves without consent.** Stem sends none of your thinking anywhere on its own. Anything sent to a cloud model or an integration goes only with your informed consent, and you know exactly what is sent.
+**Nothing leaves without consent.** Stem sends none of your thinking anywhere on its own. Anything sent to a cloud model or another service goes only with your informed consent, and you know exactly what is sent.
 
-Stem never lets anything from elsewhere pass for yours, and never sends your thinking anywhere without your consent.
+Stem never lets a contribution pass for yours, never changes what you authored without your approval, and never sends your thinking anywhere without your consent.
 
 ### Messiness is honest
 
@@ -54,49 +54,52 @@ So Stem accepts a thought in whatever state it arrives and keeps it in that stat
 
 Stem never tidies, files, or corrects on its own, and never requires a thought to be finished, named, or placed before it can exist. Nothing is discarded unless you discard it.
 
-### Thinking about thinking
-
-Most tools store what you found. How you found it — which questions you return to, where you stall, what you abandon — is lost, and with it the chance to understand how your own mind works.
-
-Stem gives that understanding a place. Over the base where you normally work sits a second layer, like tracing paper laid over a drawing: the work stays visible underneath, and the layer is where you look at it from one step back. It is a space for self-awareness to develop on its own terms and at its own pace, not a report delivered to you.
-
-The ownership rules hold here as everywhere else. Anything Stem or an AI contributes to this layer reads as a response.
-
-The meta layer never changes the work beneath it, and nothing on it is presented as a conclusion about you. Conclusions are yours to draw.
-
-### Recollecting instead of filing
-
-People do not remember where they put a thought. They remember what it was about, what it was near, what they were stuck on at the time. A system that can only find what was filed correctly asks you to predict, at the moment of writing, how you will look for it months later — and the prediction is usually wrong.
-
-Stem does not ask you to predict. Everything you put down is indexed — freeform drawing and writing, diagrams, markdown, cognition blocks, integrations — and you find it by asking for it in your own words. Results are ranked by what they mean, not by whether they contain the word you happened to type.
-
-This is what makes the rest affordable. Thoughts can stay messy and unfiled because finding them never depended on filing.
-
-Stem never requires a thought to be named, tagged, or placed in order to be found. A result is always your thought itself, shown where it lives. An AI may help you get to it; it never stands in for it.
-
 ### Growing with the thought
 
-Thoughts grow. A tool that suits the first minute of an idea — a blank surface, nothing to set up — is wrong for its third week, and a tool built for the third week is too heavy for the first minute. Growth also repeats: people approach the same kinds of problems in the same way, and redrawing the same structure every time is administration, not thinking.
+Thoughts grow. A tool that suits the first minute of an idea is wrong for its third week, and a tool built for the third week is too heavy for the first minute.
 
-Stem starts with the board. Freeform drawing and writing are immediate and need nothing decided first. When a thought starts developing along a pattern you recognise — an idea taking shape, a subject being learned, an action being carried out — a cognition block gives it the structure that pattern needs: sections with distinct purposes, interactive pieces where they help, and a visual design built for that kind of thinking. Integrations extend the same reach to outside systems, brought into Stem as blocks.
+A board is a visual representation of a context you have cultivated, and a frictionless space for growing thoughts. **The board is the path.** Its latest state holds what you tried, what you dropped and what led where.
 
-The board is where you spend most of your time, so it stays constrained: few choices, nothing to configure. Configuration lives off the board, where cognition types are defined and refined, and a defined type is ready to place on any board at once.
+**Everything on a board is a cognition block.** Each type gives one kind of thinking the form it needs, with its own purpose and its own rules, and every type works with the others. New types can be added, so there is no fixed limit to how a thought can be expressed.
 
-Stem never asks you to choose a structure before you start, never moves a thought into a block on its own, and never brings configuration onto the board.
+**A new thought lands in the simplest block:** a card with a single text field, there from the start. You can choose another type as the default.
+
+The board stays constrained: few choices, nothing to configure. Configuration lives off the board.
+
+Stem never asks you to choose a structure before you start, never moves a thought into another block on its own, and never brings configuration onto the board.
+
+### Finding your way
+
+A board that grows can become a place you get lost in. The more you put down, the harder it is to see what matters now, where you are, and how one thought led to another.
+
+Stem gives you tools for comprehension: what is in focus, what is dropped, where thoughts gather and how they connect. They help you build a map of your thinking and read it. They are not for filing.
+
+How you use them is up to you. Stem can't control that and doesn't try to. Much of its usefulness comes from you and the way you work. What Stem brings is tools designed with care, purpose, utility and real intention.
+
+Stem never prescribes how a board should be organised, and never makes you organise one to find your way in it.
+
+---
+
+## Scope
+
+What Stem answers for, whatever a version includes.
+
+- **One person and AI.** A board belongs to one person, who may work on it with AI.
+- **Any AI service.** Stem doesn't depend on one, and working with any of them on a board is seamless.
+- **Computer, phone and tablet.** Each is a capable device for working on a board.
+- **Offline.** Stem works without a connection, and you can rely on it.
+- **Import and export.** Your thinking can come in and leave with you.
 
 ---
 
 ## Terms
 
-- **Thought** — anything you put into Stem, at any size: a stroke, a sentence, a question. The unit everything else is built from.
-- **Original** — written or drawn in Stem, and so yours.
-- **Reference** — anything that arrived from elsewhere. Read-only.
-- **Response** — what an AI, or Stem itself, contributes. Never original.
-- **Board** — the infinite canvas a thought is put down on.
-- **Freeform** — drawing and writing directly on the board, outside any block.
-- **Cognition type** — Stem's named shape for a recurring way of working on something: its sections and its visual design. A type is defined off the board and has one definition. Changing it changes the type; a variation is a new type with its own name.
-- **Idea · Learning · Action** — the first cognition types: developing something new, understanding something that exists, carrying something out.
-- **Cognition block** — an instance of a cognition type on a board, holding real thoughts.
-- **Integration** — a block whose content lives in an outside system.
-- **Meta layer** — the layer over your work where you look at it from one step back.
-- **Recollection** — finding a thought by asking for it in your own words.
+- **Thought** — anything you put into Stem, at any size.
+- **Board** — a visual representation of a context you have cultivated, where thoughts are put down and grow.
+- **Cognition block** — what a board is made of. Each one holds a thought.
+- **Cognition type** — the kind of a block, with its own purpose, rules and design.
+- **Card** — the simplest cognition type, a single text field. The default.
+- **Link** — a connection between two blocks.
+- **Authored** — written by you in Stem.
+- **Contribution** — added by an AI. It never becomes authored.
+- **Dropped** — a thought you turned away from, still on the board.
