@@ -108,9 +108,9 @@ A thought you trusted Stem to hold can't be had again the same way. If you doubt
 
 The board offers few choices and nothing to configure. What can be configured is configured off the board, before it is needed there.
 
-Constraint is not a limitation to work around. It removes a decision from every mark, and it keeps a board legible weeks later.
+Constraint is not a limitation to work around. It removes a decision from every thought you put down, and it keeps a board legible weeks later.
 
-> In practice: the board has a small fixed set of colours and weights, with no colour picker and no properties panel. A cognition type is defined off the board and arrives on it ready to use.
+> In practice: the board has a small fixed set of colours, with no colour picker and no properties panel. A cognition type is defined off the board and arrives on it ready to use.
 
 *Derives from: Growing with the thought.*
 
