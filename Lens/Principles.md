@@ -62,7 +62,7 @@ If an action requires deciding *how* to do it, the design has failed. Pen and pa
 
 A decision the user has to make about the software is a decision they are not making about their work. The cost is not the time the decision takes. It is that the thought they were holding is gone by the time they come back.
 
-> In practice: there is one way to draw a line, and it is: draw a line.
+> In practice: there is one way to put down a thought, and it is: start writing.
 
 *Derives from: The problem; Messiness is honest.*
 
@@ -72,9 +72,9 @@ A decision the user has to make about the software is a decision they are not ma
 
 Stem never demands tidiness. Cleanup is an explicit, optional, reversible action the user invokes, never something Stem does on its own.
 
-Software that tidies as you go is software that interrupts. A hand-drawn box that stays a hand-drawn box until you ask otherwise is a box that never argued with you mid-thought.
+Software that tidies as you go is software that interrupts. A half sentence that stays a half sentence until you change it is one that never argued with you mid-thought.
 
-> In practice: nothing is tidied on a timer, on release, or because Stem is confident it knows what was meant. Undo puts the wobble back.
+> In practice: nothing is tidied on a timer, on release, or because Stem is confident it knows what was meant. When you do ask for a cleanup, undo brings back exactly what you had.
 
 *Derives from: Messiness is honest.*
 
