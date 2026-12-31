@@ -106,11 +106,11 @@ A thought you trusted Stem to hold can't be had again the same way. If you doubt
 
 ## Constraint over configuration
 
-The board offers few choices and nothing to configure. What can be configured is configured off the board, before it is needed there.
+The board offers few choices and nothing to configure. A block may have controls of its own. They stay inside it, tucked away until you open them, and it works before you have touched them.
 
 Constraint is not a limitation to work around. It removes a decision from every thought you put down, and it keeps a board legible weeks later.
 
-> In practice: the board has a small fixed set of colours, with no colour picker and no properties panel. A cognition type is defined off the board and arrives on it ready to use.
+> In practice: the board has a small fixed set of colours, with no colour picker and no properties panel. A cognition type is defined off the board and arrives on it ready to use. A database opens its controls when you ask for them and tucks them away again.
 
 *Derives from: Growing with the thought.*
 
