@@ -60,7 +60,7 @@ Thoughts grow. A tool that suits the first minute of an idea is wrong for its th
 
 A board is a visual representation of a context you have cultivated, and a frictionless space for growing thoughts. **The board is the path.** Its latest state holds what you tried, what you dropped and what led where.
 
-**Everything on a board is a cognition block.** Each type gives one kind of thinking the form it needs, with its own purpose and its own rules, and every type works with the others. New types can be added, so there is no fixed limit to how a thought can be expressed.
+**Everything on a board is a cognition block.** Each cognition type gives one kind of thinking the form it needs, with its own purpose and its own rules, and every type works with the others. New types can be added, so there is no fixed limit to how a thought can be expressed.
 
 **A new thought lands in the simplest block:** a card with a single text field, there from the start. You can choose another type as the default.
 
@@ -96,9 +96,15 @@ What Stem answers for, whatever a version includes.
 
 - **Thought** — anything you put into Stem, at any size.
 - **Board** — a visual representation of a context you have cultivated, where thoughts are put down and grow.
-- **Cognition block** — what a board is made of. Each one holds a thought.
-- **Cognition type** — the kind of a block, with its own purpose, rules and design.
-- **Card** — the simplest cognition type, a single text field. The default.
+- **Cognition block** — what a board is made of. It holds one thought or several.
+- **Form** — what a block is underneath: an item or a database.
+- **Item** — one thought, with a title and any properties. On a board it is a block.
+- **Database** — a block that holds items.
+- **Property** — a named value on an item, such as a date.
+- **View** — a saved way to look at a database.
+- **Layout** — how a view draws its items, such as a table or a calendar.
+- **Cognition type** — a pattern for a kind of thinking, with its own purpose, rules and design. A block without one is plain.
+- **Card** — the simplest block: a plain item, starting as a single text field. The default.
 - **Link** — a connection between two blocks.
 - **Authored** — written by you in Stem.
 - **Contribution** — added by an AI. It never becomes authored.
