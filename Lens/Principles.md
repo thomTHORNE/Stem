@@ -92,6 +92,18 @@ Tidying away the dead ends removes the part that shows how you got there.
 
 ---
 
+## Keeping has no price
+
+A board never gets slower or harder to read because you kept your thinking.
+
+If a full board were slow or hard to follow, you would start deleting to get it back. What goes first is what you dropped and what is finished, and that is the path.
+
+> In practice: a board with a year of finished and dropped thoughts opens and moves like a new one, and what you are working on now is one step away. You never tidy up to make Stem fast.
+
+*Derives from: Messiness is honest; Finding your way.*
+
+---
+
 ## A thought is never lost
 
 Once a thought is down, no failure takes it away. When Stem can't keep it, it says so at once.
