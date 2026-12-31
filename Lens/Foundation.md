@@ -64,9 +64,9 @@ A board is a visual representation of a context you have cultivated, and a frict
 
 **A new thought lands in the simplest block:** a card with a single text field, there from the start. You can choose another type as the default.
 
-The board stays constrained: few choices, nothing to configure. Configuration lives off the board.
+The board stays constrained: few choices, nothing to configure. A block that needs setting up keeps its controls inside itself, tucked away until you open them.
 
-Stem never asks you to choose a structure before you start, never moves a thought into another block on its own, and never brings configuration onto the board.
+Stem never asks you to choose a structure before you start, never moves a thought into another block on its own, and never makes you configure anything before you can put a thought down.
 
 ### Finding your way
 
