@@ -4,10 +4,14 @@ Status: Open
 
 How an AI reads and changes a board in Stem, and what makes that reliable. A harness is everything around the model: the loop that calls it, the tools it is given, and the checks on what it does.
 
-Two approaches are compared:
+Three approaches are compared:
 
 - **AI-native:** Stem runs the loop itself and calls a model directly.
 - **MCP:** Stem offers its boards as tools, and an AI app such as Claude Desktop runs the loop. MCP, the Model Context Protocol, is the open standard between the two.
+
+- **Hosted harness:** Stem starts the AI provider's own agent program, such as Claude Code or Codex, and shows the conversation in its own window. The provider's program runs the loop, and reaches the board through the same MCP tools.
+
+The first two came first, and the comparison table covers only them. The third is in [Chat, sessions and artifacts](#chat-sessions-and-artifacts).
 
 ## Settled
 
@@ -33,15 +37,16 @@ The requirements in the table come from the Lens and the Spec. Every option has 
 
 ```
 AI apps ───────────── MCP ────┐
-                              ├──► Change core ──► Storage
+Hosted harness ────── MCP ────┼──► Change core ──► Storage
 Stem's own loop ──── direct ──┘    checks, origin, approval,
                                    undo, log
 ```
 
 1. **The change core.** One small set of typed operations, and the only way any AI changes a board.
 2. **MCP, running on your computer.** The first way in. It covers what *CLB—First version #3* proposes: an AI reads a board and adds cards and comments.
-3. **Stem's own loop,** together with AI conversations. It calls the core directly and not through MCP.
-4. **Stem as an MCP client,** for files, the web and other outside tools.
+3. **The hosted harness,** with the chat space, sessions and artifact preview. Computers only.
+4. **Stem's own loop,** if it is still needed: for phones, or for a service without an agent program. It calls the core directly and not through MCP.
+5. **Stem as an MCP client,** for files, the web and other outside tools. Only Stem's own loop needs it, because a hosted harness brings these.
 
 Only the order and the core are firm parts of the proposal. Which SDK is used is a preference, and waits for the tech stack.
 
@@ -62,6 +67,41 @@ The prototype reached the same answer. In Tether Board an AI first wrote whole b
 - **It rebuilds what you already have.** Chat, model choice, history and web search exist in the AI apps you use.
 - **It needs API keys.** Anthropic doesn't let third-party products offer claude.ai login without approval.
 - **Every AI service needs its own adapter,** tested separately.
+
+## Chat, sessions and artifacts
+
+MCP alone gives none of the three: the conversation stays in the AI app. With a hosted harness all three are possible on computers.
+
+| | MCP alone | Hosted harness | Who does what |
+|---|---|---|---|
+| **Chat space** | No. You talk in the AI app's window | Yes | The harness streams text, tool calls and permission requests. Stem draws them |
+| **Sessions** | No. They belong to the AI app | Yes | The harness stores, lists, resumes, renames, forks and deletes them. Grouping them, and tying one to a board, is Stem's |
+| **Artifact preview** | In the AI app only | Yes | The AI writes a file or sends a page through a tool. Stem shows it in a closed-off frame |
+
+**What it keeps.** The loop, the models and the sign-in are the provider's. The board is still changed only through the change core, so every guarantee below holds.
+
+**What it costs**
+
+- **The agent program has to be installed,** and you sign in to it once.
+- **Computers only.** A phone can't start such a program. A phone could follow a session that runs on your computer, or wait for Stem's own loop.
+- **The program brings tools of its own,** such as files and commands. Stem has to pass its permission requests to you, and start it with as few rights as possible.
+- **Stem still can't see everything that is sent.** The program talks to the AI service itself, as an AI app does.
+- **Stem sees only the sessions of that program,** not your chats in the Claude or ChatGPT app.
+- **The programs change often,** and each has its own way of talking.
+
+### Two ways to talk to the program
+
+| Way | Gain | Cost |
+|---|---|---|
+| **Each provider's own interface** | Everything it can do | One adapter per provider |
+| **ACP,** the Agent Client Protocol, an open standard between an editor and an agent | One connection for Claude Code, Codex, Gemini CLI and GitHub Copilot CLI | Claude Code and Codex need an adapter in between, and a second version of the standard is being drafted |
+
+Proposal: ACP, because Stem should work with any AI service. The adapter for Claude is built on the Agent SDK, so the finding on subscriptions has to be settled for it first.
+
+### What it asks of the tech stack
+
+- **Starting a program on the computer.** An installed web app can't.
+- **A frame that can't reach Stem,** for artifacts. This is the same question as [keeping a pattern separate](../../Tech%20Stack/Tech%20Stack.md#keeping-a-pattern-separate), so one answer serves both.
 
 ## Comparison
 
@@ -159,6 +199,9 @@ The third step runs again when a tool description, an SDK or a model changes.
 - **Does an AI need Stem to be open?** One program writing to storage is the simplest way to lose nothing. Working while Stem is closed needs a part that always runs.
 - **Can the AI app's connection reach the running Stem safely?** Lab candidate. Pass: one writer and no lost or doubled change after 100 forced crashes, on macOS, Windows and Linux.
 - **Do different AI apps use the same tools well?** Lab candidate. Pass: two apps, every task, five of five runs.
+- **Does a subscription cover ACP's adapter for Claude?** See the finding on subscriptions. The fallback is to start the Claude Code program directly.
+- **Can the hosted program be limited to Stem's tools?** Lab candidate. Pass: with no other rights given, it reads a board, proposes a change, and fails to read a file or run a command.
+- **Where does the chat live:** beside the board, or as a block on it?
 - **How does approving feel while you talk to the AI in another window?**
 - **Can Stem's own loop run on a phone,** inside the shell that is chosen?
 - **What is text you copy from an AI app into Stem?** With MCP the conversation is outside Stem, so this happens more. Discussed in *CLB—Lens #37*.
@@ -195,7 +238,20 @@ The third step runs again when a tool description, an SDK or a model changes.
 - **Text an AI reads can carry instructions.** Anthropic's advice is to return it as labelled data, give the AI the least access that works, and test with hostile text. [Prompt injection](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)
 - **20 to 50 tasks from real failures are enough to start evaluating.** [Agent evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 
+**Hosting a harness**, checked on 1 January 2027:
+
+- **Anthropic lets a product run Claude Code with your own subscription, under conditions.** The program is unmodified, you sign in through Anthropic's own flow, and the product doesn't pass on or resell the use. Claude.ai login inside another app is not allowed. [Legal and compliance](https://code.claude.com/docs/en/legal-and-compliance)
+- **Products built on the Agent SDK should use an API key,** the same page says. The permission above names the Claude Code program, not the SDK. Whether an app only you use falls under this isn't stated.
+- **Claude's sessions can be managed from outside.** The Agent SDK lists, reads, renames, tags, forks, resumes and deletes them. They are files on your computer. [Sessions](https://code.claude.com/docs/en/agent-sdk/sessions)
+- **Permission requests can be answered by the app around it,** except where a rule has already allowed or denied the call. [Permissions](https://code.claude.com/docs/en/agent-sdk/permissions)
+- **ACP's adapters are active.** Claude's is at 0.120.1 and Codex's at 2.18.0, both under Apache 2.0. [Claude](https://www.npmjs.com/package/@agentclientprotocol/claude-agent-acp) · [Codex](https://www.npmjs.com/package/@agentclientprotocol/codex-acp)
+
 **Not verified.** These come from search summaries, because the pages couldn't be opened:
+
+- ACP works with Claude Code, Codex, Gemini CLI and GitHub Copilot CLI. Listing and resuming sessions is optional in its first version, and required in the draft of its second. [Agents](https://agentclientprotocol.com/get-started/agents.md) · [Session list](https://agentclientprotocol.com/protocol/v1/session-list)
+- Codex offers a local server for other apps, with sign-in through ChatGPT and a list of stored conversations. [App server](https://learn.chatgpt.com/docs/app-server)
+- A Claude Code session on your computer can be continued from the Claude app on a phone, as long as the computer is on. [Remote Control](https://code.claude.com/docs/en/remote-control)
+- An MCP server can show a small interface of its own inside Claude. A board preview could appear there. [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview)
 
 - ChatGPT's desktop app can run local MCP servers. Confirm this before counting on it as the second AI app. [ChatGPT](https://learn.chatgpt.com/docs/extend/mcp?surface=desktop)
 - In one large test with real MCP servers, the best model completed 62.3% of the tasks when it was published, and most failures were in reasoning and not in the tool calls. It measures models, not MCP. [MCP-Atlas](https://arxiv.org/html/2602.00933)

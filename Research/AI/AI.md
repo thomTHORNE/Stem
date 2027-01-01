@@ -15,6 +15,7 @@ Working with an AI in Stem: together on a board, with access to files, artifacts
 - **How an AI connects to Stem.** Compared, with a proposal, in [AI Harness](AI%20Harness/AI%20Harness.md).
 - **How you approve what it adds.**
 - **What an AI block may access,** and how you grant it.
+- **Where you talk to an AI in Stem,** and how its sessions are grouped. What is possible is in [AI Harness](AI%20Harness/AI%20Harness.md#chat-sessions-and-artifacts).
 - **What an AI conversation is made of.** It isn't made of items, so it fits neither form.
 - **How much of this the first version needs.** [Tether Board](../../CLAUDE.md#where-we-work-tether-board) is used with an AI today, and without that Stem can't replace it.
 
