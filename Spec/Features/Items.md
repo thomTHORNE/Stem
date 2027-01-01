@@ -14,7 +14,7 @@ A new item is a single text field, its title. Everything else is optional, and i
 
 ### How it looks
 
-On a board an item has a [layout](Layouts.md): a card to begin with, or a bookmark or picture.
+On a board an item has a [layout](Layouts.md): a card to begin with, or a bookmark or picture. If it has a pattern, the pattern's design decides instead.
 
 ### Where it lives
 
