@@ -11,7 +11,7 @@ Two approaches are compared:
 
 ## Settled
 
-These come from the Lens and the Spec. Every option has to meet them.
+The requirements in the table come from the Lens and the Spec. Every option has to meet them.
 
 | Requirement | Source |
 |---|---|
@@ -24,6 +24,8 @@ These come from the Lens and the Spec. Every option has to meet them.
 | Nothing leaves without your informed consent, and you know exactly what is sent | [Foundation § Ownership](../../../Lens/Foundation.md#ownership) |
 | No failure loses a thought, offline included | [A thought is never lost](../../../Lens/Principles.md#a-thought-is-never-lost) |
 | An AI can read any item as plain text | [Items § Plain text](../../../Spec/Features/Items.md#plain-text) |
+
+**Through MCP, it is enough for now that Stem shows what it gave the AI app.** Stem can't see what the app sends on to its model, and says so when you give an app access. This keeps MCP as the first way in.
 
 ## Proposal
 
@@ -53,7 +55,7 @@ The prototype reached the same answer. In Tether Board an AI first wrote whole b
 
 - **Phones.** Claude's mobile app reaches your own MCP server only from Anthropic's cloud, so the server has to be on the public internet and able to read your boards. *CLB—First version #8* proposes a server that can't.
 - **AI conversations inside Stem.** MCP had a way for a server to borrow the AI app's model, called sampling. It is deprecated, and the specification says to call model services directly instead.
-- **Consent.** Stem sees what it hands to the AI app, not what the app sends on or which other tools it has.
+- **Consent.** Stem sees what it hands to the AI app, not what the app sends on or which other tools it has. That is enough for now, and Stem's own loop closes the gap later.
 
 ### Why not AI-native alone
 
@@ -153,7 +155,6 @@ The third step runs again when a tool description, an SDK or a model changes.
 
 ## Open questions
 
-- **Is showing what the AI app was given enough?** Foundation says you know exactly what is sent. Through MCP, Stem can show what it handed over, but not what the app sends to its model. If that isn't enough, Stem's own loop comes first and the order above turns around.
 - **Is AI on the computer alone enough for the first version?** MCP on your computer doesn't reach a phone.
 - **Does an AI need Stem to be open?** One program writing to storage is the simplest way to lose nothing. Working while Stem is closed needs a part that always runs.
 - **Can the AI app's connection reach the running Stem safely?** Lab candidate. Pass: one writer and no lost or doubled change after 100 forced crashes, on macOS, Windows and Linux.
