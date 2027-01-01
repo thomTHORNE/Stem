@@ -1,0 +1,207 @@
+Status: Open
+
+# AI Harness
+
+How an AI reads and changes a board in Stem, and what makes that reliable. A harness is everything around the model: the loop that calls it, the tools it is given, and the checks on what it does.
+
+Two approaches are compared:
+
+- **AI-native:** Stem runs the loop itself and calls a model directly.
+- **MCP:** Stem offers its boards as tools, and an AI app such as Claude Desktop runs the loop. MCP, the Model Context Protocol, is the open standard between the two.
+
+## Settled
+
+The requirements in the table come from the Lens and the Spec. Every option has to meet them.
+
+| Requirement | Source |
+|---|---|
+| Any AI service works on a board | [Foundation § Scope](../../../Lens/Foundation.md#scope) |
+| What an AI adds is a contribution, and stays one | [Origin never changes](../../../Lens/Principles.md#origin-never-changes) |
+| AI edits contributions freely, and asks before it changes what you authored | [Foundation § Ownership](../../../Lens/Foundation.md#ownership) |
+| Settling things is yours | [Some acts are only yours](../../../Lens/Principles.md#some-acts-are-only-yours) |
+| A change waits while you work on the block, lands whole or not at all, and one undo takes it back. Where both changed the same thing, yours holds | [Changes from outside wait for you](../../../Lens/Principles.md#changes-from-outside-wait-for-you) |
+| You can see what an AI did | [AI's work is visible](../../../Lens/Principles.md#ais-work-is-visible) |
+| Nothing leaves without your informed consent, and you know exactly what is sent | [Foundation § Ownership](../../../Lens/Foundation.md#ownership) |
+| No failure loses a thought, offline included | [A thought is never lost](../../../Lens/Principles.md#a-thought-is-never-lost) |
+| An AI can read any item as plain text | [Items § Plain text](../../../Spec/Features/Items.md#plain-text) |
+
+**Through MCP, it is enough for now that Stem shows what it gave the AI app.** Stem can't see what the app sends on to its model, and says so when you give an app access. This keeps MCP as the first way in.
+
+## Proposal
+
+**A hybrid, built in a fixed order. The guarantees live in Stem, not in either way of connecting.**
+
+```
+AI apps ───────────── MCP ────┐
+                              ├──► Change core ──► Storage
+Stem's own loop ──── direct ──┘    checks, origin, approval,
+                                   undo, log
+```
+
+1. **The change core.** One small set of typed operations, and the only way any AI changes a board.
+2. **MCP, running on your computer.** The first way in. It covers what *CLB—First version #3* proposes: an AI reads a board and adds cards and comments.
+3. **Stem's own loop,** together with AI conversations. It calls the core directly and not through MCP.
+4. **Stem as an MCP client,** for files, the web and other outside tools.
+
+Only the order and the core are firm parts of the proposal. Which SDK is used is a preference, and waits for the tech stack.
+
+### Why the core comes first
+
+Neither approach makes a model predictable. The same request can lead to different tool calls on two runs. What can be made predictable is how a change is checked and applied, so that part belongs to Stem and is shared by both.
+
+The prototype reached the same answer. In Tether Board an AI first wrote whole boards, and its writes were lost when the app saved over them. The fix was an inbox of small changes that are safe to repeat and apply all or nothing. ([Change inbox](https://github.com/thomTHORNE/tetherboard/blob/main/docs/proposals/agent-change-inbox.md))
+
+### Why not MCP alone
+
+- **Phones.** Claude's mobile app reaches your own MCP server only from Anthropic's cloud, so the server has to be on the public internet and able to read your boards. *CLB—First version #8* proposes a server that can't.
+- **AI conversations inside Stem.** MCP had a way for a server to borrow the AI app's model, called sampling. It is deprecated, and the specification says to call model services directly instead.
+- **Consent.** Stem sees what it hands to the AI app, not what the app sends on or which other tools it has. That is enough for now, and Stem's own loop closes the gap later.
+
+### Why not AI-native alone
+
+- **It rebuilds what you already have.** Chat, model choice, history and web search exist in the AI apps you use.
+- **It needs API keys.** Anthropic doesn't let third-party products offer claude.ai login without approval.
+- **Every AI service needs its own adapter,** tested separately.
+
+## Comparison
+
+| | AI-native | MCP | Hybrid |
+|---|---|---|---|
+| **Predictability** | Stem controls the prompt, the model and the loop | The AI app controls all three | The core behaves the same for both |
+| **Tool-call accuracy** | Strict schemas, where the service supports them | Depends on the AI app, so Stem has to check everything | The core checks everything |
+| **Error recovery** | Stem decides when to retry and when to stop | The app decides, and a lost reply can repeat a write | Repeating a change is safe in both |
+| **State** | Stem keeps the conversation | The app keeps the conversation, Stem keeps the board | Board state in one place |
+| **Any AI service** | One adapter per service | Any app that supports MCP | Both |
+| **Phones** | Yes | Not with a server on your computer | Yes, once the loop exists |
+| **Consent** | Stem knows the exact request | Stem knows only what it handed over | The strict path exists for when it is needed |
+| **Isolation** | Stem decides every tool the model has | The app may have files, web and other servers | Strict in the loop, limited through MCP |
+| **Tracing** | The full run | Only Stem's side | One log for both |
+| **Evaluation** | Fully automatic | Has to be run per AI app | One set of tasks for both |
+| **Speed and tokens** | Stem controls context and caching | Tool definitions and one local step are added | Depends on the path |
+| **Extending it** | New tools and services are Stem's work | New AI apps come for free | New tools are written once |
+| **Maintenance** | Highest | Lowest | Medium, as long as there is one core |
+
+Speed has not been measured. The local step is expected to be small beside a call to a model.
+
+## Blueprint
+
+### Tools
+
+| Tool | Does | Changes the board |
+|---|---|---|
+| `list_boards` | Lists the boards this AI app was given | No |
+| `read_board` | An outline: titles, types, status, links, origin | No |
+| `read_items` | The plain text of chosen items, in pages | No |
+| `search` | Finds items on those boards | No |
+| `propose_change` | Sends one change, made of one or more operations | Yes |
+| `get_change` | Says what became of a change | No |
+
+There is one tool that writes, so there is one place to check. The operations it accepts can start with adding a card and adding a comment, and grow without a new tool.
+
+Few tools also keep the instructions short. To write to Tether Board safely, an AI reads a format document of 48 KB first. Typed tools carry those rules themselves.
+
+### What happens to a change
+
+| Outcome | Meaning | What the AI can do |
+|---|---|---|
+| Applied | It is on the board, as one undo step | Go on |
+| Waiting | You are working on that block | Go on, and ask later |
+| Needs approval | It touches something you authored | Go on, and ask later |
+| Declined | You said no | Not send it again |
+| Rejected | It broke a rule. Nothing changed | Read the reason, correct it once |
+
+### Guarantees
+
+| Guarantee | How |
+|---|---|
+| **Checked** | The core checks every change against its schema and rules, whatever the AI app or model says about it |
+| **Origin** | The core stamps it. No operation has a field for it, and sending one is rejected |
+| **Approval** | Asked and answered only in Stem. An AI app's own confirmation comes on top and never counts as yours |
+| **Settling** | No operation resolves a conversation or approves a change |
+| **Safe to repeat** | A change has an id, kept in the same save as its effect. The same id again returns the first outcome |
+| **No doubles** | A model that starts over may invent a new id. An identical change sent shortly after is flagged, not applied twice |
+| **No overwriting** | A change names the version it read. If you changed the same thing since, yours holds |
+| **Approval stays valid** | If the item changed between the request and your answer, Stem asks again with the new text |
+| **Access** | Per board and per AI app, off until you give it |
+| **Hostile text** | Board content is returned as data, labelled with its origin. Stem's own tools never reach the internet |
+
+### Failures
+
+| Failure | Behavior |
+|---|---|
+| The reply to a change is lost | The AI sends it again with the same id, and gets the first outcome |
+| Stem crashes while applying | The save is whole or absent, so the change is too |
+| Stem is closed | The tool says so at once. Whether it should work anyway is an open question |
+| No connection, or the AI service is down | The board works as usual. Nothing is half applied |
+| The model sends an invalid change | Rejected with a reason. After repeated rejections it stops and tells you |
+| The AI app uses an older MCP version | Stem answers in that version |
+| In Stem's own loop, a service fails | It retries the same service. Another service needs your consent, because your thinking would go somewhere new |
+| In Stem's own loop, a reply is cut off or refused | None of its tool calls run |
+
+### What you can see
+
+A log on your device holds what each AI app read, what it changed, and the outcome. It serves three purposes: AI's work is visible, problems can be traced, and you know what was handed over.
+
+The log stays on the device. Trace export is off, because traces carry the content of your boards.
+
+### Evaluation
+
+1. **Without a model.** The rules, MCP's own conformance tests, and forced crashes in the middle of a save. All of it passes, every time.
+2. **With a scripted model.** Known bad calls, doubles and outdated edits are replayed.
+3. **With real models.** Start with 20 to 50 tasks taken from real work in Tether Board. Each runs several times per AI app, from a clean board, and counts only if every run passes. The board at the end is judged, not the route to it.
+4. **Never acceptable.** One wrong origin, one unapproved change to something authored, or one lost thought fails the version.
+
+The third step runs again when a tool description, an SDK or a model changes.
+
+## Open questions
+
+- **Is AI on the computer alone enough for the first version?** MCP on your computer doesn't reach a phone.
+- **Does an AI need Stem to be open?** One program writing to storage is the simplest way to lose nothing. Working while Stem is closed needs a part that always runs.
+- **Can the AI app's connection reach the running Stem safely?** Lab candidate. Pass: one writer and no lost or doubled change after 100 forced crashes, on macOS, Windows and Linux.
+- **Do different AI apps use the same tools well?** Lab candidate. Pass: two apps, every task, five of five runs.
+- **How does approving feel while you talk to the AI in another window?**
+- **Can Stem's own loop run on a phone,** inside the shell that is chosen?
+- **What is text you copy from an AI app into Stem?** With MCP the conversation is outside Stem, so this happens more. Discussed in *CLB—Lens #37*.
+- **May an AI act without being asked?** Discussed in *CLB—Lens #36*. Nothing here depends on the answer.
+
+## Findings
+
+**For the Data Model.** The proposal needs things it doesn't define:
+
+- A comment has no origin. An AI that comments needs one.
+- A link has no origin.
+- Nothing holds a change: its id, its outcome, and what undoes it.
+- Nothing holds which AI app may reach which board.
+- Nothing holds the version an edit was based on.
+
+**MCP**, checked on 1 January 2027:
+
+- **The current version, 2026-07-28, broke with the ones before it.** It dropped sessions and the opening handshake. Since then a deprecated feature stays for at least twelve months. [Changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog) · [Deprecated](https://modelcontextprotocol.io/specification/2026-07-28/deprecated)
+- **A lost reply is not a failed change.** The specification says the tool may already have run, and that calling it again can repeat its effect. It no longer has a way to resume a broken reply. [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+- **Both versions have to be supported.** Claude Code uses the new one where it can and the older one otherwise. Anthropic's Agent SDK still depends on the older package. A server that only knows one fails with an app that only knows the other. [Versioning](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning) · [Claude Code](https://code.claude.com/docs/en/mcp)
+- **The SDKs are stable but move fast.** TypeScript is at 2.6.0 and Rust at 3.17.1, both in the top support tier. The older TypeScript package is promised fixes only until about the end of January 2027. [TypeScript](https://www.npmjs.com/package/@modelcontextprotocol/server) · [Older TypeScript](https://www.npmjs.com/package/@modelcontextprotocol/sdk) · [Rust](https://crates.io/crates/rmcp)
+- **Its own way of asking you something can't carry approval.** An AI app may not support it, and Claude Code can be set to answer without showing it.
+- **A tool's own description of itself is only a hint.** Whether it reads or writes is not guaranteed by the protocol.
+- **A local connection is not a wall.** The AI app and the local part run with the same rights on your computer. [Local servers](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security)
+- **Large replies leave the conversation.** Claude Code moves a text result over 50,000 characters into a file by default. *CLB—Cognition* is already 59 KB, so boards have to be read in parts.
+- **Claude connects to your own remote server from its cloud, on every client.** A server set up locally in Claude Desktop is separate and stays on your computer. [Custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+
+**Building the loop**, checked on 1 January 2027:
+
+- **Vercel's AI SDK is the strongest candidate.** It works with many services and has approvals and a fake model for tests. Its last three major versions came about six months apart. Once tracing is set up, it records inputs and outputs unless told not to. [AI SDK](https://www.npmjs.com/package/ai)
+- **Claude Agent SDK ties Stem to one service.** It runs the Claude Code program underneath. [Overview](https://code.claude.com/docs/en/agent-sdk/overview)
+- **OpenAI Agents SDK is still below 1.0.** [Package](https://www.npmjs.com/package/@openai/agents)
+- **Strict schemas aren't a full guarantee.** With Claude they hold only when the reply ends in a tool call, and other services differ. The core has to check regardless. [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use)
+- **Text an AI reads can carry instructions.** Anthropic's advice is to return it as labelled data, give the AI the least access that works, and test with hostile text. [Prompt injection](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)
+- **20 to 50 tasks from real failures are enough to start evaluating.** [Agent evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+
+**Not verified.** These come from search summaries, because the pages couldn't be opened:
+
+- ChatGPT's desktop app can run local MCP servers. Confirm this before counting on it as the second AI app. [ChatGPT](https://learn.chatgpt.com/docs/extend/mcp?surface=desktop)
+- In one large test with real MCP servers, the best model completed 62.3% of the tasks when it was published, and most failures were in reasoning and not in the tool calls. It measures models, not MCP. [MCP-Atlas](https://arxiv.org/html/2602.00933)
+
+## Dependencies
+
+- **Requires:** Tech Stack, because it decides the language of the core and how a local part is shipped. Storage, because a change and its effect are saved together.
+- **Required by:** AI.
+- **Informs:** whether an AI can read and add to a board in the first version, in [TASKS.md](../../../TASKS.md) `#1.1`.
