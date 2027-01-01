@@ -12,7 +12,7 @@ Working with an AI in Stem: together on a board, with access to files, artifacts
 
 ## Open questions
 
-- **How an AI connects to Stem.**
+- **How an AI connects to Stem.** Compared, with a proposal, in [AI Harness](AI%20Harness/AI%20Harness.md).
 - **How you approve what it adds.**
 - **What an AI block may access,** and how you grant it.
 - **What an AI conversation is made of.** It isn't made of items, so it fits neither form.
@@ -24,5 +24,5 @@ Working with an AI in Stem: together on a board, with access to files, artifacts
 
 ## Dependencies
 
-- **Requires:** Tech Stack.
+- **Requires:** Tech Stack, and [AI Harness](AI%20Harness/AI%20Harness.md) for how an AI connects.
 - **Required by:** none.
