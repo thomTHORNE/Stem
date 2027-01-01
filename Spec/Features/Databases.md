@@ -20,7 +20,7 @@ The controls sit inside the block's own chrome, tucked away until needed. A data
 
 A view that leaves items out says so, and says what it is showing, even while its controls are tucked away.
 
-A view can filter and group by status as if it were a property.
+A view can filter and group by status as if it were a property. How groups are drawn is up to the [layout](Layouts.md#grouping).
 
 ### Deleting
 
@@ -28,7 +28,7 @@ When you delete a database, Stem asks what happens to its items: put them on the
 
 ### Copying
 
-A copied database is pasted as a database, with its type, views and copies of its items. Showing the same database in a second place is a separate act.
+A copied database is pasted as a database, with its pattern, views and copies of its items. Showing the same database in a second place is a separate act.
 
 ## States
 
@@ -47,4 +47,4 @@ A copied database is pasted as a database, with its type, views and copies of it
 |---|---|
 | A block that only shows a database is deleted | The database and its items stay |
 | An item is changed in two blocks that show it | Both show the change |
-| A database with a type that isn't there | It shows as a plain database, and nothing is lost |
+| A database with a pattern that isn't there | It shows as a plain database, and nothing is lost |

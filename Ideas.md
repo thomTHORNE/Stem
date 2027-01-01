@@ -6,13 +6,13 @@ Each entry says what the idea is, why it is parked, and what would bring it back
 
 ---
 
-## Changing the type of a block
+## Changing the pattern of a block
 
 A card you wrote quickly turns out to be a plan, and becomes one in place. Its links, comments and position stay.
 
 Parked because there is little need for it at the moment.
 
-Worth revisiting when you rebuild a block by hand because it has the wrong type.
+Worth revisiting when you rebuild a block by hand because it has the wrong pattern.
 
 ## Drawings
 
@@ -38,11 +38,11 @@ Parked because rules in Stem guide and never act, and nothing in the first versi
 
 Worth revisiting after the first version, when you do the same step by hand again and again.
 
-## Sharing types
+## Sharing patterns
 
-Using a type someone else made.
+Using a pattern someone else made.
 
-Parked because the first version is for your own use, and a stranger's type needs far stricter protection.
+Parked because the first version is for your own use, and a stranger's pattern needs far stricter protection.
 
 Worth revisiting when you want to share Stem.
 

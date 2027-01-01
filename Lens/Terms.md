@@ -13,7 +13,7 @@ A term has one entry, in the domain whose documents explain it. The Spec has [te
 | **[Thought](Foundation.md#premise)** | Anything you put into Stem, at any size. | |
 | **[Board](Foundation.md#growing-with-the-thought)** | A visual representation of a context you have cultivated, where thoughts are put down and grow. | A Tether Board board, where Stem itself is worked out |
 | **[Cognition block](Foundation.md#growing-with-the-thought)** | What a board is made of. It holds one thought or several. Also *block*. | [Item](../Spec/Terms.md), which is only a block while it is on a board |
-| **[Cognition type](Foundation.md#growing-with-the-thought)** | A pattern for a kind of thinking, with its own purpose, rules and design. A block without one is plain. | [Layout](../Spec/Terms.md), which is a way to draw items |
+| **[Pattern](Foundation.md#growing-with-the-thought)** | A way of working made for one kind of thinking, with its own purpose, rules and design. You add it to Stem. A block without one is plain. | [Layout](../Spec/Terms.md#views-and-layouts), which comes with Stem and is general |
 | **[Card](Foundation.md#growing-with-the-thought)** | The simplest block: a plain item, starting as a single text field. The default. | |
 | **[Link](Foundation.md#finding-your-way)** | A connection between two blocks. | |
 | **[Dropped](Principles.md#dropped-is-not-deleted)** | A thought you turned away from, still on the board. | Deleted, which is gone |

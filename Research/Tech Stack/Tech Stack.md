@@ -2,7 +2,7 @@ Status: Open
 
 # Tech Stack
 
-What Stem is built with, so that it runs on five systems, stays fast on a full board, and can take in a new cognition type without an update.
+What Stem is built with, so that it runs on five systems, stays fast on a full board, and can take in a new pattern without an update.
 
 Facts were checked on 1 January 2027. How well each one was checked is under [Sources](#sources).
 
@@ -33,7 +33,7 @@ A proposal, not a decision. It holds only if the test in [Lab/Log.md](../../Lab/
 | Passes everywhere | Tauri 2 |
 | Fails on Linux only | Tauri 3 with its own Chromium on computers, if it is stable by then. Otherwise Electron for computers and Capacitor for phones |
 | Fails on macOS or Windows | The same |
-| Fails on a phone | Web tech is out. Flutter, and how types work has to be thought through again |
+| Fails on a phone | Web tech is out. Flutter, and how patterns work has to be thought through again |
 
 **A wrong choice of shell is cheap, a wrong choice of web tech is not.** The same web app runs in Tauri, Electron and Capacitor, so changing the shell replaces only its native side. Moving to Flutter starts over. That is why the phones are tested first.
 
@@ -44,22 +44,22 @@ A proposal, not a decision. It holds only if the test in [Lab/Log.md](../../Lab/
 | Five systems | [Scope](../../Spec/Scope.md#platforms) | One codebase, or as close to it as possible |
 | A full board is as fast as a new one | [Keeping has no price](../../Lens/Principles.md#keeping-has-no-price) | The cost follows what is on screen, not what is on the board |
 | No failure loses a thought | [A thought is never lost](../../Lens/Principles.md#a-thought-is-never-lost) | Storage that no system clears by itself, and that saves a change completely or not at all |
-| A new type without a new version | [Cognition types](../../Spec/Features/Cognition%20Types.md#making-and-changing-a-type) | Code or a description that loads while Stem runs, on phones too |
-| A type can't hide an origin, break undo or reach outside | [Cognition types](../../Spec/Features/Cognition%20Types.md#what-stem-handles-and-what-a-type-brings) | A type runs separated from Stem |
+| A new pattern without a new version | [Patterns](../../Spec/Features/Patterns.md#making-and-changing-a-pattern) | Code or a description that loads while Stem runs, on phones too |
+| A pattern can't hide an origin, break undo or reach outside | [Patterns](../../Spec/Features/Patterns.md#what-stem-handles-and-what-a-pattern-brings) | A pattern runs separated from Stem |
 | Nothing leaves without consent | [Ownership](../../Lens/Foundation.md#ownership) | Sync that the server can't read, or no server |
 | An AI can reach files later | [AI](../AI/AI.md) | A native part on the computer |
 
-Your own types may come after the first version, but they decide the stack now. In web tech they can be added later. In Flutter or Compose, adding them later may mean building Stem again.
+Your own patterns may come after the first version, but they decide the stack now. In web tech they can be added later. In Flutter or Compose, adding them later may mean building Stem again.
 
 ## Candidates
 
-| | Computers | Phones | New types | Main risk |
+| | Computers | Phones | New patterns | Main risk |
 |---|---|---|---|---|
 | **Tauri 2** | System web view | System web view | Web code, loaded at any time | Linux |
 | **Tauri 3** | System web view or its own Chromium | System web view | Web code, loaded at any time | Still alpha |
 | **Electron with Capacitor** | Its own Chromium | System web view | Web code, loaded at any time | Memory, and two shells to maintain |
-| **Flutter** | Its own engine | Its own engine | Hard to add after the build | Custom types |
-| **Compose Multiplatform** | Its own engine | Its own engine | Hard to add after the build | Custom types |
+| **Flutter** | Its own engine | Its own engine | Hard to add after the build | Custom patterns |
+| **Compose Multiplatform** | Its own engine | Its own engine | Hard to add after the build | Custom patterns |
 | **Installed web app** | The browser | The browser | Web code, loaded at any time | Storage belongs to the browser, and no access to files for an AI |
 
 **When each would win**
@@ -67,21 +67,21 @@ Your own types may come after the first version, but they decide the stack now. 
 - **Tauri 3:** once it is stable, if the system web view fails on a computer.
 - **Electron with Capacitor:** if a computer fails before Tauri 3 is stable. Every computer then has the same Chromium.
 - **Flutter:** if web tech is too slow on a phone.
-- **Compose Multiplatform:** in the same case, if Kotlin is preferred to Dart. It has the same problem with types.
+- **Compose Multiplatform:** in the same case, if Kotlin is preferred to Dart. It has the same problem with patterns.
 - **Installed web app:** to have Stem on the iPhone early, without a paid Apple account.
 
 ## Analysis
 
 ### Web tech or an engine of its own
 
-Types decide this. Web code can be loaded while an app runs, and that is how it is meant to work.
+Patterns decide this. Web code can be loaded while an app runs, and that is how it is meant to work.
 
 Flutter has two ways around its limit, and neither is enough today:
 
 - **`flutter_eval`** runs Flutter code that is loaded later, on all five systems. It supports only part of Flutter and has a single publisher.
 - **Loading code later as part of Flutter itself** is something its 2026 roadmap explores. It isn't promised, and the platforms aren't named.
 
-Showing types in a web view inside Flutter doesn't help either: Flutter's own web view package lists Android, iOS and macOS, not Windows or Linux.
+Showing patterns in a web view inside Flutter doesn't help either: Flutter's own web view package lists Android, iOS and macOS, not Windows or Linux.
 
 What Flutter has in its favour is drawing. Its own engine is now the default on all three computer systems, so a board would look and move the same everywhere.
 
@@ -108,7 +108,7 @@ What Flutter has in its favour is drawing. Its own engine is now the default on 
 
 ### Interface framework
 
-This is a preference, and matters less than the rest. Types don't depend on it if they use plain web standards.
+This is a preference, and matters less than the rest. Patterns don't depend on it if they use plain web standards.
 
 Svelte 5 is proposed because changing one item in a long list leaves the others alone, which suits a board. React has the larger ecosystem. Solid 2 works like Svelte here, but only came out on 17 November 2026.
 
@@ -133,19 +133,19 @@ Evolu is the closest to an encrypted server of your own. Two things stand in the
 
 Ruled out: **cr-sqlite** has had no stable release since January 2024 and **Triplit** none since July 2025. The package **electric-sql** is deprecated in favour of a different one.
 
-### Keeping a type separate
+### Keeping a pattern separate
 
-A type is written by an AI and runs beside your thoughts. Even your own needs limits, because the Spec says no type can hide an origin, break undo or reach outside.
+A pattern is written by an AI and runs beside your thoughts. Even your own needs limits, because the Spec says no pattern can hide an origin, break undo or reach outside.
 
-**A plain frame is not enough in Tauri.** Its docs say that on Linux and Android it can't tell a request from an embedded frame apart from one by the app itself. A type in such a frame could reach whatever Stem can.
+**A plain frame is not enough in Tauri.** Its docs say that on Linux and Android it can't tell a request from an embedded frame apart from one by the app itself. A pattern in such a frame could reach whatever Stem can.
 
 | Way | Gain | Cost |
 |---|---|---|
-| **Description only.** A type is a file that names its properties, sections, rules and look, and Stem draws it | Nothing to contain. The safest, and the fastest on a full board | A type can only look the way Stem allows |
-| **Its own small JavaScript engine,** such as QuickJS. The type says what to draw, and Stem draws it | Real code, with no access to anything Stem doesn't hand over | Slower, and Stem needs a language for what to draw |
-| **A locked frame** | A type can use the whole web | The gap above has to be closed first. Hundreds of frames on one board are probably slow |
+| **Description only.** A pattern is a file that names its properties, sections, rules and look, and Stem draws it | Nothing to contain. The safest, and the fastest on a full board | A pattern can only look the way Stem allows |
+| **Its own small JavaScript engine,** such as QuickJS. The pattern says what to draw, and Stem draws it | Real code, with no access to anything Stem doesn't hand over | Slower, and Stem needs a language for what to draw |
+| **A locked frame** | A pattern can use the whole web | The gap above has to be closed first. Hundreds of frames on one board are probably slow |
 
-Proposal: start with a description, and add the small engine when a type needs more. Figma moved the code of its plugins to QuickJS after a security problem with its earlier approach.
+Proposal: start with a description, and add the small engine when a pattern needs more. Figma moved the code of its plugins to QuickJS after a security problem with its earlier approach.
 
 ### Getting Stem onto your own devices
 
@@ -159,19 +159,19 @@ Proposal: start with a description, and add the small engine when a type needs m
 
 - **Speed.** Does a board with 500 cards stay smooth in a web view, on a phone above all? Lab: A full board in a web view.
 - **Linux.** Is Tauri usable there, and on which machine is that tested?
-- **The App Store.** Do your own types fit Apple's rule for mini apps, if Stem is ever published there?
+- **The App Store.** Do your own patterns fit Apple's rule for mini apps, if Stem is ever published there?
 - **Memory.** How much more does Electron use than Tauri with the same board?
-- **Separation.** Can a type that is loaded later be kept from files, the network and the rest of Stem, on all five systems?
+- **Separation.** Can a pattern that is loaded later be kept from files, the network and the rest of Stem, on all five systems?
 - **Description or code.** Can Idea and Learning be written as a description only?
 - **Tauri 3.** When is it stable, and does its Chromium fix Linux?
 - **Two versions.** How does Stem show that two devices changed the same thing?
 
-**The Lab entry doesn't cover three of these yet.** Proposed additions: a loaded type tries to reach a file and the network and fails, the board is panned fast and not only step by step, and Linux also runs Tauri 3 with Chromium.
+**The Lab entry doesn't cover three of these yet.** Proposed additions: a loaded pattern tries to reach a file and the network and fails, the board is panned fast and not only step by step, and Linux also runs Tauri 3 with Chromium.
 
 ## Findings
 
-- **The choice has two steps.** Web tech or its own engine comes first, and your own types decide it. Which shell holds the web app comes second, and can be measured, because the same app runs in both.
-- **Types are equally easy to load in Tauri and Electron.** Both show web code. The difficulty belongs to Flutter and Compose, which build their code in advance.
+- **The choice has two steps.** Web tech or its own engine comes first, and your own patterns decide it. Which shell holds the web app comes second, and can be measured, because the same app runs in both.
+- **Patterns are equally easy to load in Tauri and Electron.** Both show web code. The difficulty belongs to Flutter and Compose, which build their code in advance.
 - **Electron covers computers only.** Phones need a second shell such as Capacitor, around the same web app. [Electron](https://github.com/electron/electron)
 - **On phones, Tauri and Capacitor draw the same way,** in the system's web view. Electron doesn't help there.
 - **On Windows, Tauri uses WebView2, which is built on Chromium** like Electron. Electron's gain is on Linux, and to a lesser degree on macOS.

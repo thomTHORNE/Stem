@@ -26,7 +26,7 @@ What else the first version includes is not yet specified.
 |---|---|
 | **Automations, formulas, AI autofill** | Each makes a database act or calculate by itself. None is needed to think with one. |
 | **Reminders** | Stem would have to reach you while it is closed. |
-| **Types made by strangers, and a store** | They need far stricter protection than types you made yourself. |
+| **Patterns made by strangers, and a store** | They need far stricter protection than patterns you made yourself. |
 
 ## Platforms
 

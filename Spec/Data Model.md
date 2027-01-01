@@ -13,8 +13,9 @@ The model is written as tables until the tech stack gives it a language of its o
 | Title | Text | May be empty |
 | Home | A board or a database | Exactly one |
 | Properties | Values | Any number, none to begin with |
-| Cognition type | One, or none | None means plain |
-| Status | Focused, active, done or dropped | Stem's own. A type may go without |
+| Layout | Card, bookmark, picture or another item layout | Exactly one, a card to begin with |
+| Pattern | One, or none | None means plain |
+| Status | Focused, active, done or dropped | Stem's own. A pattern may go without |
 | Origin | Authored or contributed | Never changes |
 | Comments | A conversation | Moves with the item |
 | Created time | Date and time | Recorded by Stem |
@@ -47,7 +48,7 @@ The model is written as tables until the tech stack gives it a language of its o
 | Home | A board | Exactly one |
 | Items | Items | Never another database |
 | Views | Views | At least one |
-| Cognition type | One, or none | None means plain |
+| Pattern | One, or none | None means plain |
 
 A block that shows a database from elsewhere holds only a reference to it and views of its own.
 
@@ -56,15 +57,16 @@ A block that shows a database from elsewhere holds only a reference to it and vi
 | Field | Holds |
 |---|---|
 | Name | Text |
-| Layout | Table, kanban, calendar or another layout |
-| Filter, sort, group | Rules over properties and status |
+| Layout | Table, kanban, calendar or another database layout |
+| Layout options | What only that layout needs, such as the date a calendar places items by |
+| Filter, sort, group | Rules over properties and status. What a layout does with groups is in [Layouts](Features/Layouts.md#grouping) |
 | Color | How items are colored |
 | Visible properties | Which ones show |
 
 - A view holds no items and no values.
 - How a value is written, such as *yesterday* or *30 December*, is the view's.
 
-## Cognition type
+## Pattern
 
 | Field | Holds |
 |---|---|
@@ -76,4 +78,4 @@ A block that shows a database from elsewhere holds only a reference to it and vi
 | Design | How it looks |
 
 - A section is stored as a property of the items in it.
-- A type holds no thoughts.
+- A pattern holds no thoughts.

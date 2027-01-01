@@ -90,7 +90,7 @@ Speed has not been measured. The local step is expected to be small beside a cal
 | Tool | Does | Changes the board |
 |---|---|---|
 | `list_boards` | Lists the boards this AI app was given | No |
-| `read_board` | An outline: titles, types, status, links, origin | No |
+| `read_board` | An outline: titles, layouts, patterns, status, links, origin | No |
 | `read_items` | The plain text of chosen items, in pages | No |
 | `search` | Finds items on those boards | No |
 | `propose_change` | Sends one change, made of one or more operations | Yes |
