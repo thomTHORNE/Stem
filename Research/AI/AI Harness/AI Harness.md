@@ -68,6 +68,40 @@ The prototype reached the same answer. In Tether Board an AI first wrote whole b
 - **It needs API keys.** Anthropic doesn't let third-party products offer claude.ai login without approval.
 - **Every AI service needs its own adapter,** tested separately.
 
+## Ways to use an AI
+
+What decides whether a way works is where the harness runs, not where the model runs. A harness on your computer reaches Stem directly. One in the provider's cloud needs a door to Stem on the internet.
+
+| Way | Harness runs | How it reaches the board | Chat in Stem | Feasible |
+|---|---|---|---|---|
+| **A local open-weight model,** through a harness such as OpenCode | Your computer | Local MCP | Yes, through ACP | Yes. Works offline, and nothing leaves the computer. How well such a model handles a board has to be tested |
+| **A frontier model,** through an app on your computer such as Claude Desktop | Your computer | Local MCP | No, in the app | Yes |
+| **A frontier model,** through a hosted harness such as Claude Code | Your computer | Local MCP | Yes | Yes, with the open question on subscriptions |
+| **An AI in the cloud,** from an app on a computer or phone | The provider's cloud | A door on the internet | No, in the app | Possible, but at odds with a server that can't read your boards |
+| **A phone that controls a session on your computer** | Your computer | Local MCP | No, in the provider's app | Yes with Claude Code, while the computer is on and Stem runs |
+
+A normal chat in Claude Desktop counts as local: the model is in the cloud, but the app on your computer makes the connection.
+
+### A door on the internet
+
+| Option | Gain | Cost |
+|---|---|---|
+| **A relay to your computer.** It passes requests on to the running Stem and stores nothing | Boards stay on your devices | The computer has to be on, and there is a public address to protect. The AI service sees what it asks for, as always |
+| **A server that holds your boards readable** | Works with every device off | Gives up sync that the server can't read |
+| **None for now** | Nothing to protect | No AI in the cloud |
+
+Proposal: none for now. The tools are the same behind either door, so a relay can be added later without changing the core.
+
+### Approving from a phone
+
+Approval is given only in Stem. When you control a session from a phone, a change to something you authored waits until you open Stem. To approve it on the phone, sync has to carry waiting changes too, and not only boards.
+
+### Order
+
+1. **Local MCP** brings three ways at once: a local model, an app on your computer, and a phone that controls a session.
+2. **The hosted harness** brings the chat into Stem, for frontier and local models.
+3. **A relay,** only if you miss an AI in the cloud.
+
 ## Chat, sessions and artifacts
 
 MCP alone gives none of the three: the conversation stays in the AI app. With a hosted harness all three are possible on computers.
@@ -205,6 +239,8 @@ The third step runs again when a tool description, an SDK or a model changes.
 - **Do different AI apps use the same tools well?** Lab candidate. Pass: two apps, every task, five of five runs.
 - **Does a subscription cover ACP's adapter for Claude?** See the finding on subscriptions. The fallback is to start the Claude Code program directly.
 - **Can the hosted program be limited to Stem's tools?** Lab candidate. Pass: with no other rights given, it reads a board, proposes a change, and fails to read a file or run a command.
+- **Is a local model good enough?** Lab candidate. Pass: the same tasks as in [Evaluation](#evaluation), on one of the user's computers, five of five runs.
+- **Can a session hosted in Stem be continued from a phone?** Claude's docs name the terminal, the desktop app and VS Code as places to start from, and no other apps.
 - **How does approving feel while you talk to the AI in another window?**
 - **Can Stem's own loop run on a phone,** inside the shell that is chosen?
 - **What is text you copy from an AI app into Stem?** With MCP the conversation is outside Stem, so this happens more. Discussed in *CLB—Lens #37*.
@@ -241,6 +277,13 @@ The third step runs again when a tool description, an SDK or a model changes.
 - **Text an AI reads can carry instructions.** Anthropic's advice is to return it as labelled data, give the AI the least access that works, and test with hostile text. [Prompt injection](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)
 - **20 to 50 tasks from real failures are enough to start evaluating.** [Agent evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 
+**Remote and cloud use**, checked on 1 January 2027:
+
+- **A phone that controls Claude Code keeps the computer's files and MCP servers.** The computer has to stay on. It needs a paid plan, not an API key, and the conversation is stored with Anthropic while connected. [Remote Control](https://code.claude.com/docs/en/remote-control)
+- **A cloud session of Claude Code runs on Anthropic's machines** and goes on when your computer is off. It can use your connectors. [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web)
+- **Connectors reach a server from Anthropic's cloud, on every client,** so it has to be on the public internet. A private tunnel exists only for organizations on Enterprise. [Custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+- **A cloud session can use a folder on your computer** through Claude Desktop. Whether it could reach Stem that way isn't stated. [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web)
+
 **Hosting a harness**, checked on 1 January 2027:
 
 - **Anthropic lets a product run Claude Code with your own subscription, under conditions.** The program is unmodified, you sign in through Anthropic's own flow, and the product doesn't pass on or resell the use. Claude.ai login inside another app is not allowed. [Legal and compliance](https://code.claude.com/docs/en/legal-and-compliance)
@@ -253,7 +296,9 @@ The third step runs again when a tool description, an SDK or a model changes.
 
 - ACP works with Claude Code, Codex, Gemini CLI and GitHub Copilot CLI. Listing and resuming sessions is optional in its first version, and required in the draft of its second. [Agents](https://agentclientprotocol.com/get-started/agents.md) · [Session list](https://agentclientprotocol.com/protocol/v1/session-list)
 - Codex offers a local server for other apps, with sign-in through ChatGPT and a list of stored conversations. [App server](https://learn.chatgpt.com/docs/app-server)
-- A Claude Code session on your computer can be continued from the Claude app on a phone, as long as the computer is on. [Remote Control](https://code.claude.com/docs/en/remote-control)
+- OpenCode speaks ACP, and uses the MCP servers from its own settings. [ACP support](https://opencode.ai/en/docs/acp)
+- Codex on a computer can be controlled from the ChatGPT app on a phone. It is set up in ChatGPT's desktop app on macOS or Windows, not from Codex's command line. [Remote connections](https://learn.chatgpt.com/docs/remote-connections)
+- Open-weight models that handle tools are said to start at about 8 GB of memory, with better ones at 16 GB. The sources are blogs and disagree on models. [Local models](https://localaimaster.com/blog/best-ollama-models-tool-calling)
 - An MCP server can show a small interface of its own inside Claude. A board preview could appear there. [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview)
 
 - ChatGPT's desktop app can run local MCP servers. Confirm this before counting on it as the second AI app. [ChatGPT](https://learn.chatgpt.com/docs/extend/mcp?surface=desktop)
