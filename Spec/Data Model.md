@@ -1,6 +1,6 @@
 # Data Model
 
-Every record Stem keeps, its fields and its rules. What the words mean is Foundation's [Terms](../Lens/Foundation.md#terms).
+Every record Stem keeps, its fields and its rules. The words used here are in the [Spec terms](Terms.md) and the [Lens terms](../Lens/Terms.md).
 
 The model is written as tables until the tech stack gives it a language of its own.
 

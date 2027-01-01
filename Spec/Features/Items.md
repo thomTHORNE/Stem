@@ -1,6 +1,6 @@
 # Items
 
-The words used here are defined in Foundation's [Terms](../../Lens/Foundation.md#terms).
+The words used here are in the [Spec terms](../Terms.md) and the [Lens terms](../../Lens/Terms.md).
 
 ## What it is
 

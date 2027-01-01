@@ -1,6 +1,6 @@
 # Lens
 
-What Stem is judged through: what the Lens holds, what it holds authority over, and the words used to talk about how Stem is shaped. Read this first.
+What Stem is judged through: what the Lens holds, and what it holds authority over. Read this first.
 
 ## Contents
 
@@ -8,7 +8,8 @@ What Stem is judged through: what the Lens holds, what it holds authority over, 
 Lens/
 ├── Lens.md            ← this file
 ├── Foundation.md      ← the case for Stem. The root.
-└── Principles.md      ← judgements that hold everywhere in Stem
+├── Principles.md      ← judgements that hold everywhere in Stem
+└── Terms.md           ← the words the Lens defines
 ```
 
 ## Authority
@@ -33,13 +34,4 @@ Foundation and the principles govern everything downstream. They are still takin
 
 ## Terms
 
-The concepts Stem itself has, such as a thought or a board, are Foundation's [Terms](Foundation.md#terms). The entries here are for talking about how Stem is shaped.
-
-| Term | Means | Not to be confused with |
-|---|---|---|
-| **Lens** | What Stem is judged through: Foundation and the principles, in this folder. It decides and is never built directly. | Research, which carries no authority |
-| **Spec** | What is built through the Lens. Anything that is implemented belongs there. | — |
-| **Foundation** | The case for Stem: the problem, the pillars, the scope, the terms. The root. [Foundation](Foundation.md) | Principle, which is a judgement drawn from the case |
-| **Pillar** | One thing Stem does differently, why, and what it refuses to do. [Foundation § Pillars](Foundation.md#pillars) | Principle |
-| **Refusal** | What a pillar says Stem never does. No version breaks one. | An exclusion, which one version leaves out and another may add |
-| **Principle** | A judgement that can reject a proposal by itself, anywhere in Stem. Each traces to Foundation. [Principles](Principles.md) | A rule for one feature, which is Spec's |
+The words the Lens defines are in [Terms](Terms.md): those for thinking in Stem, and those for how Stem is shaped. The Spec has [terms of its own](../Spec/Terms.md).
