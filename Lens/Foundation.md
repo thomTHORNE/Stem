@@ -60,9 +60,9 @@ Thoughts grow. A tool that suits the first minute of an idea is wrong for its th
 
 A board is a visual representation of a context you have cultivated, and a frictionless space for growing thoughts. **The board is the path.** Its latest state holds what you tried, what you dropped and what led where.
 
-**Everything on a board is a cognition block.** Each cognition type gives one kind of thinking the form it needs, with its own purpose and its own rules, and every type works with the others. New types can be added, so there is no fixed limit to how a thought can be expressed.
+**Everything on a board is a cognition block.** Each pattern gives one kind of thinking the form it needs, with its own purpose and its own rules, and every pattern works with the others. New patterns can be added, so there is no fixed limit to how a thought can be expressed.
 
-**A new thought lands in the simplest block:** a card with a single text field, there from the start. You can choose another type as the default.
+**A new thought lands in the simplest block:** a card with a single text field, there from the start. You can choose another block as the default.
 
 The board stays constrained: few choices, nothing to configure. A block that needs setting up keeps its controls inside itself, tucked away until you open them.
 

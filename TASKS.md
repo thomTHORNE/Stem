@@ -75,9 +75,9 @@ Waits on research: Tech Stack.
 
 Waits on research: AI.
 
-### `#5` Cognition types · [Spec/Features/Cognition Types.md](Spec/Features/Cognition%20Types.md)
+### `#5` Patterns · [Spec/Features/Patterns.md](Spec/Features/Patterns.md)
 
-- [ ] **`#5.1` The rules for AI types are not specified**
+- [ ] **`#5.1` The rules for AI patterns are not specified**
     `GAP`
 
 - [ ] **`#5.2` Idea and Learning are not designed**

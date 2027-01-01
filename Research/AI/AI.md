@@ -8,7 +8,7 @@ Working with an AI in Stem: together on a board, with access to files, artifacts
 
 - A board belongs to one person, who may work on it with AI, and with any AI service. ([Foundation § Scope](../../Lens/Foundation.md#scope))
 - What an AI adds is a contribution, and never becomes authored.
-- AI is an epic of its own, separate from the other cognition types.
+- AI is an epic of its own, separate from the other patterns.
 
 ## Open questions
 

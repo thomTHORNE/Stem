@@ -17,4 +17,4 @@ Needs: builds run on the user's devices.
 Feeds: Research/Tech Stack.
 Code: Lab/full-board/
 Stakes: a fail on phones rules out web tech, and with it both Tauri and Electron.
-Notes: one web app, in Tauri and in Electron on the computers, so speed and memory are compared on the same board. A new type is loaded while it runs. Linux needs a machine first.
+Notes: one web app, in Tauri and in Electron on the computers, so speed and memory are compared on the same board. A new pattern is loaded while it runs. Linux needs a machine first.
