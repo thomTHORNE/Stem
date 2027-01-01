@@ -98,6 +98,10 @@ MCP alone gives none of the three: the conversation stays in the AI app. With a 
 
 Proposal: ACP, because Stem should work with any AI service. The adapter for Claude is built on the Agent SDK, so the finding on subscriptions has to be settled for it first.
 
+### What is left to design
+
+Where the chat sits, and how it, the list of sessions and the artifacts look, is decided when Stem's interface is designed. Stem draws all of it from what the harness sends, so none of the architecture here depends on the answer.
+
 ### What it asks of the tech stack
 
 - **Starting a program on the computer.** An installed web app can't.
@@ -201,7 +205,6 @@ The third step runs again when a tool description, an SDK or a model changes.
 - **Do different AI apps use the same tools well?** Lab candidate. Pass: two apps, every task, five of five runs.
 - **Does a subscription cover ACP's adapter for Claude?** See the finding on subscriptions. The fallback is to start the Claude Code program directly.
 - **Can the hosted program be limited to Stem's tools?** Lab candidate. Pass: with no other rights given, it reads a board, proposes a change, and fails to read a file or run a command.
-- **Where does the chat live:** beside the board, or as a block on it?
 - **How does approving feel while you talk to the AI in another window?**
 - **Can Stem's own loop run on a phone,** inside the shell that is chosen?
 - **What is text you copy from an AI app into Stem?** With MCP the conversation is outside Stem, so this happens more. Discussed in *CLB—Lens #37*.
