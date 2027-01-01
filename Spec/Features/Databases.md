@@ -1,5 +1,7 @@
 # Databases
 
+The words used here are defined in Foundation's [Terms](../../Lens/Foundation.md#terms).
+
 ## What it is
 
 A block that holds many items and shows them through views: as a table, a kanban, a calendar. Empty, it holds no thoughts.

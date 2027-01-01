@@ -1,5 +1,7 @@
 # Items
 
+The words used here are defined in Foundation's [Terms](../../Lens/Foundation.md#terms).
+
 ## What it is
 
 One thought. On a board it is a block, and the plain card is its simplest form. In a database it is one of many.

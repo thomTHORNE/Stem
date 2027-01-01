@@ -91,7 +91,7 @@ Every file in `Features/` has these parts:
 
 ### Writing rules
 
-- **One owner per rule.** A term, field or rule is defined once, in the file that owns it, and linked everywhere else. Terms belong to Foundation.
+- **One owner per rule.** A term, field or rule is defined once, in the file that owns it, and linked everywhere else. Terms belong to Foundation's [Terms](Lens/Foundation.md#terms), and every feature document links there.
 - **Decisions are facts.** "A paste is a copy." Not "A paste could be a copy."
 - **No todos in the Lens or Spec,** and no mention of TASKS.md. An open question is settled, deferred to Ideas.md, or stated as **not yet specified**, which always has an item in TASKS.md.
 - **No padding.** A part without content says so in a word.

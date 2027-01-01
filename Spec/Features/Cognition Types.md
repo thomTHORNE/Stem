@@ -1,5 +1,7 @@
 # Cognition types
 
+The words used here are defined in Foundation's [Terms](../../Lens/Foundation.md#terms).
+
 ## What it is
 
 A pattern for a kind of thinking, such as Idea or Learning, with its own purpose, sections, properties, rules and design. It is a layer on top of an item or a database, not a form of its own.
@@ -30,6 +32,8 @@ A pattern for a kind of thinking, such as Idea or Learning, with its own purpose
 | A bookmark | Item | Bookmark |
 | A kanban | Database | None |
 | Your notes on Rust | Database | Learning |
+
+**A layout is not a type.** A kanban is a way to draw items. Learning is a way to think.
 
 ### Base form
 
