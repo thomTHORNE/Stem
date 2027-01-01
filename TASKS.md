@@ -85,4 +85,4 @@ Waits on research: AI.
 - [ ] **`#6.1` What an AI may access, and how you grant it**
     `GAP`
 
-    AI is not a pattern: it comes with Stem and doesn't work with items.
+    AI is not a pattern: it comes with Stem and isn't made of items.
