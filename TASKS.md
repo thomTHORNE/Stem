@@ -86,3 +86,8 @@ Waits on research: AI.
     `GAP`
 
     AI is not a pattern: it comes with Stem and isn't made of items.
+
+- [ ] **`#6.2` How the chat, sessions and artifacts look, and where they sit**
+    `GAP`
+
+    Waits for the design of the interface. The architecture doesn't depend on it.
