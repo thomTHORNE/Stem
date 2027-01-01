@@ -9,8 +9,9 @@ Stem/
 ├── CLAUDE.md          ← this file
 ├── TASKS.md           ← every version's open work, in one place
 ├── Ideas.md           ← ideas worth revisiting, not committed to
-├── Lens/              ← what Stem is judged through
+├── Lens/              ← what Stem is judged through, with its own Terms.md
 ├── Spec/              ← what is built through it
+│   ├── Terms.md       ← the words the Spec defines
 │   ├── Scope.md       ← what each version includes and excludes
 │   ├── Data Model.md  ← every record Stem keeps
 │   ├── Features/      ← what each feature does
@@ -91,7 +92,8 @@ Every file in `Features/` has these parts:
 
 ### Writing rules
 
-- **One owner per rule.** A term, field or rule is defined once, in the file that owns it, and linked everywhere else. Terms belong to Foundation's [Terms](Lens/Foundation.md#terms), and every feature document links there.
+- **One owner per rule.** A term, field or rule is defined once, in the file that owns it, and linked everywhere else.
+- **Terms per domain.** [Lens/Terms.md](Lens/Terms.md) and [Spec/Terms.md](Spec/Terms.md) are for a quick look: what a word means, and what it is easily confused with. The full explanation stays in the document the entry links to. A term has one entry, in the domain whose documents explain it, and a new word gets one in the edit that introduces it. Another domain gets a file once it has words of its own.
 - **Decisions are facts.** "A paste is a copy." Not "A paste could be a copy."
 - **No todos in the Lens or Spec,** and no mention of TASKS.md. An open question is settled, deferred to Ideas.md, or stated as **not yet specified**, which always has an item in TASKS.md.
 - **No padding.** A part without content says so in a word.

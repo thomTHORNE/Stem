@@ -1,6 +1,6 @@
 # Foundation
 
-This document is the reason Stem is shaped the way it is. The principles, the features, and the technical decisions all answer to it. Where another document disagrees with this one, this one holds and the other is the defect.
+This document is the reason Stem is shaped the way it is. The principles, the features, and the technical decisions all answer to it. Where another document disagrees with this one, this one holds and the other is the defect. The words it uses are in the Lens's [Terms](Terms.md).
 
 ---
 
@@ -89,23 +89,3 @@ What Stem answers for, whatever a version includes.
 - **Computer, phone and tablet.** Each is a capable device for working on a board.
 - **Offline.** Stem works without a connection, and you can rely on it.
 - **Import and export.** Your thinking can come in and leave with you.
-
----
-
-## Terms
-
-- **Thought** — anything you put into Stem, at any size.
-- **Board** — a visual representation of a context you have cultivated, where thoughts are put down and grow.
-- **Cognition block** — what a board is made of. It holds one thought or several.
-- **Form** — what a block is underneath: an item or a database.
-- **Item** — one thought, with a title and any properties. On a board it is a block.
-- **Database** — a block that holds items.
-- **Property** — a named value on an item, such as a date.
-- **View** — a saved way to look at a database.
-- **Layout** — how a view draws its items, such as a table or a calendar.
-- **Cognition type** — a pattern for a kind of thinking, with its own purpose, rules and design. A block without one is plain.
-- **Card** — the simplest block: a plain item, starting as a single text field. The default.
-- **Link** — a connection between two blocks.
-- **Authored** — written by you in Stem.
-- **Contribution** — added by an AI. It never becomes authored.
-- **Dropped** — a thought you turned away from, still on the board.
