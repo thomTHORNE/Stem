@@ -16,6 +16,7 @@ Stem/
 │   ├── Data Model.md  ← every record Stem keeps
 │   ├── Features/      ← what each feature does
 │   ├── Architecture/  ← technical decisions and why
+│   │   └── Modules/   ← what each module is for, one file each
 │   └── Integrations/  ← detail for outside systems
 ├── Research/          ← ideas developed in parallel to the Spec
 └── Lab/               ← throwaway code that answers questions
@@ -90,6 +91,22 @@ Every file in `Features/` has these parts:
 4. **Constraints:** hard limits
 5. **Edge cases:** a table of scenario and behavior
 
+### Module format
+
+Stem is [built from modules](Spec/Architecture/Architecture.md#built-from-modules). Every file in `Architecture/Modules/` has these parts:
+
+1. **Purpose:** why it exists
+2. **Role:** what it does, and what it doesn't
+3. **Place:** where it runs, and what it talks to
+4. **Depends on:** what it can't work without
+5. **Affects:** what a change to it reaches
+6. **If it fails:** what stops, and what goes on
+7. **Upkeep:** how much work it is to keep
+8. **Risks:** a table of risk and answer
+9. **Not yet specified:** what is still open
+
+A new module states why it is split off, and is added to the overview in the same edit.
+
 ### Writing rules
 
 - **One owner per rule.** A term, field or rule is defined once, in the file that owns it, and linked everywhere else.
@@ -97,7 +114,7 @@ Every file in `Features/` has these parts:
 - **Decisions are facts.** "A paste is a copy." Not "A paste could be a copy."
 - **No todos in the Lens or Spec,** and no mention of TASKS.md. An open question is settled, deferred to Ideas.md, or stated as **not yet specified**, which always has an item in TASKS.md.
 - **No padding.** A part without content says so in a word.
-- **A diagram follows the text.** Where they disagree, the text holds. Both change in the same edit.
+- **A diagram follows the text.** Where they disagree, the text holds. Both change in the same edit. In `Architecture/` diagrams are written in Mermaid, which GitHub draws.
 
 ## TASKS.md
 
