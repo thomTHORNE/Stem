@@ -44,7 +44,7 @@ Stem's own loop ──── direct ──┘    checks, origin, approval,
 
 1. **The change core.** One small set of typed operations, and the only way any AI changes a board.
 2. **MCP, on a small server of your own.** The first way in, because the user's daily work needs the board online. See [A door on the internet](#a-door-on-the-internet). MCP on the computer itself follows, for working offline.
-3. **The hosted harness,** after the browser window in [Order](#order) has been tried, with the chat space, sessions and artifact preview. Computers only.
+3. **The hosted harness,** after the browser window in [Order](#order) has been tried, with the chat space, sessions and artifact preview. Through a [runner](#a-runner), so a phone can show it too.
 4. **Stem's own loop,** if it is still needed: for phones, or for a service without an agent program. It calls the core directly and not through MCP.
 5. **Stem as an MCP client,** for files, the web and other outside tools. Only Stem's own loop needs it, because a hosted harness brings these.
 
@@ -124,9 +124,12 @@ Approval is given only in Stem. When you control a session from a phone, a chang
 ### Order
 
 1. **A small server of your own** brings sync, an AI in the cloud, an app on your computer, and a phone that controls a session. The chat stays in the AI's app.
-2. **Local MCP** adds a local model, and working offline.
-3. **The browser window,** if the test passes. It brings a chat into Stem cheaply, and shows what Stem's own has to do.
-4. **The hosted harness** brings a chat that Stem draws, for frontier and local models.
+2. **The hosted harness,** with a [runner](#a-runner) on your computer, brings a chat that Stem draws on every device.
+3. **A runner on your server** keeps that chat going with your computer off.
+4. **The browser window,** if the test passes, shows the AI app's own cloud sessions in Stem.
+5. **Local MCP** adds working offline, with a local model.
+
+The user's workflow works from the first step on, through the AI's own app. So the chat can take its time.
 
 ## Chat, sessions and artifacts
 
@@ -143,11 +146,35 @@ MCP alone gives none of the three: the conversation stays in the AI app. With a 
 **What it costs**
 
 - **The agent program has to be installed,** and you sign in to it once.
-- **Computers only.** A phone can't start such a program. A phone could follow a session that runs on your computer, or wait for Stem's own loop.
+- **A phone can't start such a program.** It shows a session that runs elsewhere, through a [runner](#a-runner).
 - **The program brings tools of its own,** such as files and commands. Stem has to pass its permission requests to you, and start it with as few rights as possible.
 - **Stem still can't see everything that is sent.** The program talks to the AI service itself, as an AI app does.
 - **Stem sees only the sessions of that program,** not your chats in the Claude or ChatGPT app.
 - **The programs change often,** and each has its own way of talking.
+
+### A runner
+
+A small program of Stem's that starts the agent program and passes the conversation on through your server.
+
+```
+Stem on any device ↔ your server ↔ runner → agent program → project files
+                                                          → board
+```
+
+The phone never runs the AI. It shows the chat, as the computers do. Where the runner stands decides what it can do:
+
+| Where the AI runs | Computer off | Paid with | For |
+|---|---|---|---|
+| **Runner on your computer** | No | Your subscription | Your files, running build and browser |
+| **Runner on your server** | Yes | Your subscription | Work on a remote repository |
+| **Anthropic's service for apps,** Managed Agents | Yes | API key | Only Claude, in beta |
+| **Claude's own cloud sessions** | Yes | Your subscription | Not for a chat in Stem. They can be started and sent a message, but no documented way to list or read them was found |
+
+Proposal: one runner, first on the computer and then on the server. The server then has to be one that can run programs.
+
+**Artifacts** are kept on the server, so every device can list them.
+
+**A runner can reach files and run commands.** It starts with few rights, and every further one is asked for in Stem. On the server it also has to be kept apart from your boards.
 
 ### Two ways to talk to the program
 
@@ -259,7 +286,8 @@ The third step runs again when a tool description, an SDK or a model changes.
 
 ## Open questions
 
-- **Where does the server run, and what does it cost?**
+- **Where does the server run, and what does it cost?** It has to be able to run programs, if a runner is to stand there.
+- **Do Anthropic's terms cover a subscription on a server of your own?** They don't address it directly.
 - **How do you sign an AI in to your server,** and take its access away again?
 - **Does an AI need Stem to be open?** One program writing to storage is the simplest way to lose nothing. Working while Stem is closed needs a part that always runs.
 - **Can the AI app's connection reach the running Stem safely?** Lab candidate. Pass: one writer and no lost or doubled change after 100 forced crashes, on macOS, Windows and Linux.
@@ -318,6 +346,8 @@ The third step runs again when a tool description, an SDK or a model changes.
 - **Anthropic lets a product run Claude Code with your own subscription, under conditions.** The program is unmodified, you sign in through Anthropic's own flow, and the product doesn't pass on or resell the use. Claude.ai login inside another app is not allowed. [Legal and compliance](https://code.claude.com/docs/en/legal-and-compliance)
 - **Products built on the Agent SDK should use an API key,** the same page says. The permission above names the Claude Code program, not the SDK. Whether an app only you use falls under this isn't stated.
 - **Claude's sessions can be managed from outside.** The Agent SDK lists, reads, renames, tags, forks, resumes and deletes them. They are files on your computer. [Sessions](https://code.claude.com/docs/en/agent-sdk/sessions)
+- **Claude Code can be driven by another program without changing it.** It takes and returns a stream of messages, continues an earlier session, and hands permission requests over. [Headless](https://code.claude.com/docs/en/headless) · [Command line](https://code.claude.com/docs/en/cli-reference)
+- **Claude's cloud sessions can be started and sent a message from outside.** Listing or reading them isn't documented. [Cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web)
 - **Permission requests can be answered by the app around it,** except where a rule has already allowed or denied the call. [Permissions](https://code.claude.com/docs/en/agent-sdk/permissions)
 - **ACP's adapters are active.** Claude's is at 0.120.1 and Codex's at 2.18.0, both under Apache 2.0. [Claude](https://www.npmjs.com/package/@agentclientprotocol/claude-agent-acp) · [Codex](https://www.npmjs.com/package/@agentclientprotocol/codex-acp)
 
@@ -327,6 +357,8 @@ The third step runs again when a tool description, an SDK or a model changes.
 - Codex offers a local server for other apps, with sign-in through ChatGPT and a list of stored conversations. [App server](https://learn.chatgpt.com/docs/app-server)
 - Zotero warns that keeping its database in a synced folder is extremely likely to damage it. [Zotero](https://www.zotero.org/support/kb/data_directory_in_cloud_storage_folder)
 - Cloudflare's free plan includes small servers with an SQLite database of their own, and MCP. A candidate, not compared with others. [Cloudflare](https://blog.cloudflare.com/building-ai-agents-with-mcp-authn-authz-and-durable-objects/)
+- Open apps with a chat and sessions for Claude Code exist, such as CloudCLI. Its license (AGPL) makes it something to learn from, not to copy. [CloudCLI](https://github.com/siteboon/claudecodeui)
+- Anthropic's Managed Agents let an app create, list and stream sessions. In beta. [Sessions](https://platform.claude.com/docs/en/managed-agents/sessions)
 - Google blocks its sign-in in embedded web pages, in apps on computers too. [Explanation](https://browserinsight.net/blog/google-sign-in-disallowed-useragent)
 - Adding a web page to a Tauri window needs a feature marked unstable. Nothing was found on phones. [Webview](https://v2.tauri.app/reference/javascript/api/namespacewebview/)
 - OpenCode speaks ACP, and uses the MCP servers from its own settings. [ACP support](https://opencode.ai/en/docs/acp)
