@@ -44,7 +44,7 @@ Stem's own loop ──── direct ──┘    checks, origin, approval,
 
 1. **The change core.** One small set of typed operations, and the only way any AI changes a board.
 2. **MCP, running on your computer.** The first way in. It covers what *CLB—First version #3* proposes: an AI reads a board and adds cards and comments.
-3. **The hosted harness,** with the chat space, sessions and artifact preview. Computers only.
+3. **The hosted harness,** after the browser window in [Order](#order) has been tried, with the chat space, sessions and artifact preview. Computers only.
 4. **Stem's own loop,** if it is still needed: for phones, or for a service without an agent program. It calls the core directly and not through MCP.
 5. **Stem as an MCP client,** for files, the web and other outside tools. Only Stem's own loop needs it, because a hosted harness brings these.
 
@@ -79,8 +79,25 @@ What decides whether a way works is where the harness runs, not where the model 
 | **A frontier model,** through a hosted harness such as Claude Code | Your computer | Local MCP | Yes | Yes, with the open question on subscriptions |
 | **An AI in the cloud,** from an app on a computer or phone | The provider's cloud | A door on the internet | No, in the app | Possible, but at odds with a server that can't read your boards |
 | **A phone that controls a session on your computer** | Your computer | Local MCP | No, in the provider's app | Yes with Claude Code, while the computer is on and Stem runs |
+| **A browser window in Stem,** opened on the provider's page | The provider's cloud, or your computer | Nothing by itself. Local MCP, when the page steers a session on your computer | Yes, as the provider's page | Probably. Not tested |
 
 A normal chat in Claude Desktop counts as local: the model is in the cloud, but the app on your computer makes the connection.
+
+### A browser window in Stem
+
+Proposed by the user. Stem opens a page such as claude.ai in a window of its own.
+
+- **What it brings:** chat, sessions, artifacts and ordinary chats, without building any of them.
+- **What it doesn't:** a way to the board. Claude's page for code sessions can steer a session on your computer, and that session reaches the board through local MCP. Together they give a chat inside Stem that can change a board.
+
+**Limits**
+
+- It looks like the provider's page, and each provider has its own.
+- Stem can't see the conversation, and doesn't read it. Text copied from it arrives as a paste.
+- Google blocks its sign-in inside other apps, so another way to sign in is needed.
+- The provider can change the page or not allow this. No statement from Anthropic was found.
+- The page has to be unable to reach Stem, as with artifacts and patterns.
+- Tauri marks several web pages in one window as unstable, so Electron is stronger here.
 
 ### A door on the internet
 
@@ -99,8 +116,9 @@ Approval is given only in Stem. When you control a session from a phone, a chang
 ### Order
 
 1. **Local MCP** brings three ways at once: a local model, an app on your computer, and a phone that controls a session.
-2. **The hosted harness** brings the chat into Stem, for frontier and local models.
-3. **A relay,** only if you miss an AI in the cloud.
+2. **The browser window,** if the test passes. It brings a chat into Stem cheaply, and shows what Stem's own has to do.
+3. **The hosted harness** brings a chat that Stem draws, for frontier and local models.
+4. **A relay,** only if you miss an AI in the cloud.
 
 ## Chat, sessions and artifacts
 
@@ -239,6 +257,7 @@ The third step runs again when a tool description, an SDK or a model changes.
 - **Do different AI apps use the same tools well?** Lab candidate. Pass: two apps, every task, five of five runs.
 - **Does a subscription cover ACP's adapter for Claude?** See the finding on subscriptions. The fallback is to start the Claude Code program directly.
 - **Can the hosted program be limited to Stem's tools?** Lab candidate. Pass: with no other rights given, it reads a board, proposes a change, and fails to read a file or run a command.
+- **Does the browser window work?** Lab candidate, for both Tauri and Electron. Pass: you can sign in to claude.ai, steer a session on the computer that changes a board, and the page can't reach Stem.
 - **Is a local model good enough?** Lab candidate. Pass: the same tasks as in [Evaluation](#evaluation), on one of the user's computers, five of five runs.
 - **Can a session hosted in Stem be continued from a phone?** Claude's docs name the terminal, the desktop app and VS Code as places to start from, and no other apps.
 - **How does approving feel while you talk to the AI in another window?**
@@ -296,6 +315,8 @@ The third step runs again when a tool description, an SDK or a model changes.
 
 - ACP works with Claude Code, Codex, Gemini CLI and GitHub Copilot CLI. Listing and resuming sessions is optional in its first version, and required in the draft of its second. [Agents](https://agentclientprotocol.com/get-started/agents.md) · [Session list](https://agentclientprotocol.com/protocol/v1/session-list)
 - Codex offers a local server for other apps, with sign-in through ChatGPT and a list of stored conversations. [App server](https://learn.chatgpt.com/docs/app-server)
+- Google blocks its sign-in in embedded web pages, in apps on computers too. [Explanation](https://browserinsight.net/blog/google-sign-in-disallowed-useragent)
+- Adding a web page to a Tauri window needs a feature marked unstable. Nothing was found on phones. [Webview](https://v2.tauri.app/reference/javascript/api/namespacewebview/)
 - OpenCode speaks ACP, and uses the MCP servers from its own settings. [ACP support](https://opencode.ai/en/docs/acp)
 - Codex on a computer can be controlled from the ChatGPT app on a phone. It is set up in ChatGPT's desktop app on macOS or Windows, not from Codex's command line. [Remote connections](https://learn.chatgpt.com/docs/remote-connections)
 - Open-weight models that handle tools are said to start at about 8 GB of memory, with better ones at 16 GB. The sources are blogs and disagree on models. [Local models](https://localaimaster.com/blog/best-ollama-models-tool-calling)
