@@ -24,6 +24,17 @@ One design and one visual language, for Stem, its plugins and projects that come
 
 Outside Stem. The [app](App.md) is built with a fixed version of it. [Plugins](Plugins.md) get it from the app and never bring a copy, so a plugin follows when the app's design changes.
 
+```mermaid
+flowchart LR
+    subgraph ds["Design system, a project of its own"]
+        values["Values"] --> parts["Parts"]
+        guidance["Guidance"]
+    end
+    ds -->|"a fixed version"| app["App"]
+    app -->|"passes it on"| plugins["Plugins"]
+    ds -.->|"its own version"| later["Later projects"]
+```
+
 ## Depends on
 
 Nothing in Stem. Without that, no other project could use it.

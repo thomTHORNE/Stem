@@ -23,6 +23,22 @@ What lets Stem display and hold new kinds of thinking without a new version of S
 
 Inside the [app](App.md), behind a boundary. Layouts come with the app. A pattern is a file you own, and is on every device.
 
+```mermaid
+flowchart LR
+    subgraph app["App"]
+        subgraph boundary["Kept apart"]
+            plugin["Plugin: layout or pattern"]
+        end
+        core["Core"]
+        design["Design system"]
+    end
+    outside["Your files, the network, other plugins"]
+    core -->|"items it may read"| plugin
+    plugin -->|"asks for a change"| core
+    design -->|"values and parts"| plugin
+    plugin -.-x|"no way out"| outside
+```
+
 ## Depends on
 
 - **The core,** for what it may read and ask

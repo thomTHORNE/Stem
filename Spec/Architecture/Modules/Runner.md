@@ -25,6 +25,31 @@ What makes a chat in Stem possible. An agent program such as Claude Code can onl
 
 On a computer with your project on it, as a small program without a window. The [app](App.md) shows the chat. To another device, the messages go through the server.
 
+A message from your phone, to an agent program on your computer:
+
+```mermaid
+sequenceDiagram
+    participant You as You, in the app
+    participant Server
+    participant Runner
+    participant Agent as Agent program
+    You->>Server: Fix the login bug
+    Server->>Runner: Passes it on
+    Runner->>Agent: Hands it over, in your project
+    Agent-->>Runner: May I run this command?
+    Runner-->>Server: Passes it on
+    Server-->>You: Asks you
+    You->>Server: Allow
+    Server->>Runner: Passes it on
+    Runner->>Agent: Allowed
+    opt The work concerns a board
+        Agent->>Server: Changes it, through the AI connection
+    end
+    Agent-->>Runner: The answer
+    Runner-->>Server: Passes it on
+    Server-->>You: Shows it in the chat
+```
+
 ## Depends on
 
 - **An agent program,** installed and signed in by you

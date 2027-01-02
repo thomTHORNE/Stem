@@ -26,6 +26,18 @@ The place online where your devices and an AI meet. It lets you go on with the s
 
 Online and always on. It is yours, for you alone.
 
+```mermaid
+flowchart LR
+    devices["App, on your devices"] <-->|"changes"| core
+    devices <-->|"chat"| post
+    ai["An AI in the cloud"] -->|"boards"| door
+    subgraph server["Server"]
+        door["AI connection"] --> core["Core"]
+        post["Passes messages on"]
+    end
+    post <-->|"chat"| runner["Runner"]
+```
+
 ## Depends on
 
 - **The core,** and **the AI connection,** which run inside it

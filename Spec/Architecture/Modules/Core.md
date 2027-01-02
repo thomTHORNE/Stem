@@ -27,6 +27,20 @@ The part that knows what a board is and how it may change. Everything in Stem th
 
 Inside the [app](App.md) on every device, and inside the [server](Server.md). It is the same code in both, so an AI in the cloud meets the same rules as you do on your computer. It has no window, and you never start it.
 
+```mermaid
+flowchart TB
+    subgraph app["App, on each device"]
+        ui["What you see"] --> c1["Core"]
+        pl["Plugins"] --> c1
+        c1 --> s1[("The device's copy")]
+    end
+    subgraph server["Server"]
+        door["AI connection"] --> c2["Core"]
+        c2 --> s2[("The server's copy")]
+    end
+    app <-->|"changes"| server
+```
+
 ## Depends on
 
 Nothing in Stem. This is what allows it to run in two places and be tested without an app.

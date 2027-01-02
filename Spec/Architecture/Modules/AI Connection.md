@@ -24,6 +24,27 @@ The door through which an AI reads and changes your boards. It speaks MCP, an op
 
 Inside the [server](Server.md), where an AI in the cloud can reach it. It can also run on a computer, for an AI that works without a connection.
 
+An AI that changes its own contribution gets an answer at once. To change what you wrote, it waits for you:
+
+```mermaid
+sequenceDiagram
+    participant AI
+    participant Door as AI connection
+    participant Core
+    participant You as You, in the app
+    AI->>Door: Change a card
+    Door->>Core: The change, and which AI asks
+    alt A contribution
+        Core-->>Door: Done
+        Core-->>You: Shows it, and it can be undone
+    else You wrote it
+        Core-->>Door: Waiting for approval
+        Core->>You: Asks for approval
+        You->>Core: Approve or turn down
+    end
+    Door-->>AI: What happened
+```
+
 ## Depends on
 
 - **The core,** for everything it offers

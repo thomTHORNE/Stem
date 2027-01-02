@@ -26,6 +26,18 @@ What you open and work in. It brings the other modules together into Stem.
 
 On each of your devices: macOS, Windows, Linux, Android and iOS. It is the only module you see.
 
+What you do goes to the core, and the board is drawn again from what the core holds:
+
+```mermaid
+flowchart LR
+    you(["You"]) -->|"act"| app["App"]
+    app -->|"asks for a change"| core["Core"]
+    core -->|"what changed"| app
+    app -->|"items to show"| plugins["Plugins"]
+    plugins -->|"how they are shown"| app
+    app -->|"draws, with the design system"| you
+```
+
 ## Depends on
 
 - **The core** and **the design system,** which are built into it

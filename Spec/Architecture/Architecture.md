@@ -15,20 +15,28 @@ Stem's technical decisions and the reasons behind them.
 
 This is the first decision, and the others answer to it. Stem is made of modules, each with one purpose, a clear boundary and a stated way to talk to the others.
 
-```
-ON EVERY DEVICE               ONLINE
-
-┌ App ───────────┐            ┌ Server ────────┐
-│                │   changes  │                │
-│  Core          │◄──────────►│  Core          │
-│  Design system │            │  AI connection │◄─── an AI, such as Claude
-│  Plugins       │    chat    │                │
-│                │◄──────────►│                │
-└────────────────┘            └────────────────┘
-                                      ▲
-ON A COMPUTER WITH YOUR PROJECT       │ chat
-                                      ▼
-                      Agent program ◄── Runner
+```mermaid
+flowchart TB
+    subgraph app["App, on every device"]
+        core1["Core"]
+        design["Design system"]
+        plugins["Plugins"]
+    end
+    subgraph server["Server, online"]
+        core2["Core"]
+        door["AI connection"]
+        post["Passes chat on"]
+    end
+    subgraph computer["Computer with your project"]
+        runner["Runner"]
+        agent["Agent program"]
+    end
+    ai["An AI in its own app"]
+    app <-->|"changes and chat"| server
+    post <-->|"chat"| runner
+    runner <--> agent
+    door <-->|"boards"| agent
+    door <-->|"boards"| ai
 ```
 
 An agent program that wants to change a board goes through the AI connection, like any other AI.
@@ -55,6 +63,27 @@ An agent program that wants to change a board goes through the AI connection, li
 | Server | Core, AI connection | |
 | Runner | An agent program | Server |
 
+A solid arrow means *needs*, a dotted one *uses if it is there*. An agent program isn't part of Stem.
+
+```mermaid
+flowchart TD
+    app["App"] --> core["Core"]
+    app --> design["Design system"]
+    app --> layouts["Plugins: layouts"]
+    app -.-> patterns["Plugins: patterns"]
+    app -.-> server["Server"]
+    app -.-> runner["Runner"]
+    layouts --> core
+    layouts --> design
+    patterns --> core
+    patterns --> design
+    server --> door["AI connection"]
+    server --> core
+    door --> core
+    runner -.-> server
+    runner --> agent(["Agent program"])
+```
+
 **The rules**
 
 - **The core and the design system depend on nothing else in Stem,** and not on each other.
@@ -63,6 +92,21 @@ An agent program that wants to change a board goes through the AI connection, li
 - **A contract has a version,** because modules are updated at different moments.
 - **Thinking never waits for a module that can be missing.** The app works without the server, a runner and any pattern.
 - **A module is split off for a reason:** it runs somewhere else, something other than Stem uses it, or it has to be replaceable or kept apart. Being a separate topic is not enough.
+
+**How a change travels.** Whoever asks for a change, it ends at the core. What you do is saved on your device first, and reaches the others through the server.
+
+```mermaid
+flowchart TB
+    you["You, in the app"] --> core{"Core: is it allowed?"}
+    plugin["A plugin"] --> core
+    ai["An AI, through the AI connection"] --> core
+    core -->|"yes"| saved["Saved, with its origin and undo"]
+    core -->|"an AI changes what you wrote"| ask["Waits for your approval"]
+    core -->|"no"| refused["Refused, with the reason"]
+    ask -->|"you approve"| saved
+    ask -->|"you turn it down"| refused
+    saved --> others["Your other devices"]
+```
 
 **Where they live.** The design system is a project of its own, because other projects use it. Stem's other modules share this repository, so one change can reach several of them at once. Patterns are files you own.
 

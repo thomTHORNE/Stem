@@ -114,7 +114,7 @@ A new module states why it is split off, and is added to the overview in the sam
 - **Decisions are facts.** "A paste is a copy." Not "A paste could be a copy."
 - **No todos in the Lens or Spec,** and no mention of TASKS.md. An open question is settled, deferred to Ideas.md, or stated as **not yet specified**, which always has an item in TASKS.md.
 - **No padding.** A part without content says so in a word.
-- **A diagram follows the text.** Where they disagree, the text holds. Both change in the same edit.
+- **A diagram follows the text.** Where they disagree, the text holds. Both change in the same edit. In `Architecture/` diagrams are written in Mermaid, which GitHub draws.
 
 ## TASKS.md
 
