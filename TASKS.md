@@ -21,10 +21,11 @@ Waits on research: Tech Stack.
 - [ ] **`#1.1` How an AI connects to Stem**
     `BLOCKER` · `Card: CLB—First version #22, #26, #29`
 
-- [ ] **`#1.2` Which parts of Tether Board fit Stem**
-    `BLOCKER` · `Card: CLB—First version #4`
+- [ ] **`#1.2` Whether boards made in Tether Board can be brought into Stem**
+    `GAP` · `Card: CLB—First version #4`
 
-    Includes whether boards made in Tether Board can be brought into Stem.
+- [ ] **`#1.3` Whether bookmarks and your own patterns are in the first version**
+    `GAP` · `Card: CLB—First version #4`
 
 ### `#2` Data Model · [Spec/Data Model.md](Spec/Data%20Model.md)
 
@@ -35,6 +36,11 @@ Waits on research: Tech Stack.
 
 - [ ] **`#2.2` Whether a database has a title and an origin of its own**
     `GAP`
+
+- [ ] **`#2.3` Where the text of a card is kept**
+    `BLOCKER`
+
+    Scope includes formatted text and checklists on a card. An item has a title and properties, and no field for a longer text.
 
 ### `#3` Features · [Spec/Features](Spec/Features/)
 
@@ -47,8 +53,8 @@ Waits on research: Tech Stack.
 - [ ] **`#3.3` What happens when a database is pasted into a database**
     `GAP`
 
-- [ ] **`#3.4` Boards, links and groups have no feature document**
-    `BLOCKER` · `Deps: #1.2`
+- [ ] **`#3.4` Boards, links, groups, lanes, comments and search have no feature document**
+    `BLOCKER`
 
 ### `#4` Architecture · [Spec/Architecture/Architecture.md](Spec/Architecture/Architecture.md)
 
