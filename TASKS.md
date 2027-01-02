@@ -19,9 +19,9 @@ Waits on research: Tech Stack.
 ### `#1` Scope · [Spec/Scope.md](Spec/Scope.md)
 
 - [ ] **`#1.1` How an AI connects to Stem**
-    `BLOCKER` · `Card: CLB—First version #22, #26`
+    `BLOCKER` · `Card: CLB—First version #22, #26, #29`
 
-- [ ] **`#1.2` Which parts of Tether Board fit Stem, and which database layouts come first**
+- [ ] **`#1.2` Which parts of Tether Board fit Stem**
     `BLOCKER` · `Card: CLB—First version #4`
 
     Includes whether boards made in Tether Board can be brought into Stem.
