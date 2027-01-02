@@ -43,7 +43,7 @@ Stem's own loop ──── direct ──┘    checks, origin, approval,
 ```
 
 1. **The change core.** One small set of typed operations, and the only way any AI changes a board.
-2. **MCP, running on your computer.** The first way in. It covers what *CLB—First version #3* proposes: an AI reads a board and adds cards and comments.
+2. **MCP, on a small server of your own.** The first way in, because the user's daily work needs the board online. See [A door on the internet](#a-door-on-the-internet). MCP on the computer itself follows, for working offline.
 3. **The hosted harness,** after the browser window in [Order](#order) has been tried, with the chat space, sessions and artifact preview. Computers only.
 4. **Stem's own loop,** if it is still needed: for phones, or for a service without an agent program. It calls the core directly and not through MCP.
 5. **Stem as an MCP client,** for files, the web and other outside tools. Only Stem's own loop needs it, because a hosted harness brings these.
@@ -58,7 +58,7 @@ The prototype reached the same answer. In Tether Board an AI first wrote whole b
 
 ### Why not MCP alone
 
-- **Phones.** Claude's mobile app reaches your own MCP server only from Anthropic's cloud, so the server has to be on the public internet and able to read your boards. *CLB—First version #8* proposes a server that can't.
+- **Phones.** Claude's mobile app reaches your own MCP server only from Anthropic's cloud, so the server has to be on the public internet and able to read your boards.
 - **AI conversations inside Stem.** MCP had a way for a server to borrow the AI app's model, called sampling. It is deprecated, and the specification says to call model services directly instead.
 - **Consent.** Stem sees what it hands to the AI app, not what the app sends on or which other tools it has. That is enough for now, and Stem's own loop closes the gap later.
 
@@ -77,7 +77,7 @@ What decides whether a way works is where the harness runs, not where the model 
 | **A local open-weight model,** through a harness such as OpenCode | Your computer | Local MCP | Yes, through ACP | Yes. Works offline, and nothing leaves the computer. How well such a model handles a board has to be tested |
 | **A frontier model,** through an app on your computer such as Claude Desktop | Your computer | Local MCP | No, in the app | Yes |
 | **A frontier model,** through a hosted harness such as Claude Code | Your computer | Local MCP | Yes | Yes, with the open question on subscriptions |
-| **An AI in the cloud,** from an app on a computer or phone | The provider's cloud | A door on the internet | No, in the app | Possible, but at odds with a server that can't read your boards |
+| **An AI in the cloud,** from an app on a computer or phone | The provider's cloud | A door on the internet | No, in the app | Yes, with a server that can read your boards |
 | **A phone that controls a session on your computer** | Your computer | Local MCP | No, in the provider's app | Yes with Claude Code, while the computer is on and Stem runs |
 | **A browser window in Stem,** opened on the provider's page | The provider's cloud, or your computer | Nothing by itself. Local MCP, when the page steers a session on your computer | Yes, as the provider's page | Probably. Not tested |
 
@@ -105,20 +105,28 @@ Proposed by the user. Stem opens a page such as claude.ai in a window of its own
 |---|---|---|
 | **A relay to your computer.** It passes requests on to the running Stem and stores nothing | Boards stay on your devices | The computer has to be on, and there is a public address to protect. The AI service sees what it asks for, as always |
 | **A server that holds your boards readable** | Works with every device off | Gives up sync that the server can't read |
-| **None for now** | Nothing to protect | No AI in the cloud |
+| **None** | Nothing to protect | No AI in the cloud |
 
-Proposal: none for now. The tools are the same behind either door, so a relay can be added later without changing the core.
+Proposal: a small server of your own that holds your boards readable. The user's daily work on *CLB—First version #24* starts with a cloud session and goes on from a phone, with the computer off. Only this option supports that.
+
+- **One server does two jobs.** It keeps your devices in sync, and it is the connector an AI uses.
+- **It covers local sessions too.** A connector on your Claude account is also there in Claude Code on your computer.
+- **Every device keeps a full copy** and works offline.
+- **The change core runs on the server as well,** with the same rules as in the app. That favours one language for both.
+- **The price:** you and the host can read your boards. Nothing in the Lens forbids that, as long as you agree to it knowingly.
+
+A synced folder such as Google Drive is no place for the database itself. It copies whole files and doesn't know that one is open, so devices can overwrite each other or damage the file. It does suit backups.
 
 ### Approving from a phone
 
-Approval is given only in Stem. When you control a session from a phone, a change to something you authored waits until you open Stem. To approve it on the phone, sync has to carry waiting changes too, and not only boards.
+Approval is given only in Stem. When you control a session from a phone, a change to something you authored waits until you open Stem. To approve it on the phone, sync has to carry waiting changes too, and not only boards. With a server of your own, it does.
 
 ### Order
 
-1. **Local MCP** brings three ways at once: a local model, an app on your computer, and a phone that controls a session.
-2. **The browser window,** if the test passes. It brings a chat into Stem cheaply, and shows what Stem's own has to do.
-3. **The hosted harness** brings a chat that Stem draws, for frontier and local models.
-4. **A relay,** only if you miss an AI in the cloud.
+1. **A small server of your own** brings sync, an AI in the cloud, an app on your computer, and a phone that controls a session. The chat stays in the AI's app.
+2. **Local MCP** adds a local model, and working offline.
+3. **The browser window,** if the test passes. It brings a chat into Stem cheaply, and shows what Stem's own has to do.
+4. **The hosted harness** brings a chat that Stem draws, for frontier and local models.
 
 ## Chat, sessions and artifacts
 
@@ -251,7 +259,8 @@ The third step runs again when a tool description, an SDK or a model changes.
 
 ## Open questions
 
-- **Is AI on the computer alone enough for the first version?** MCP on your computer doesn't reach a phone.
+- **Where does the server run, and what does it cost?**
+- **How do you sign an AI in to your server,** and take its access away again?
 - **Does an AI need Stem to be open?** One program writing to storage is the simplest way to lose nothing. Working while Stem is closed needs a part that always runs.
 - **Can the AI app's connection reach the running Stem safely?** Lab candidate. Pass: one writer and no lost or doubled change after 100 forced crashes, on macOS, Windows and Linux.
 - **Do different AI apps use the same tools well?** Lab candidate. Pass: two apps, every task, five of five runs.
@@ -300,6 +309,7 @@ The third step runs again when a tool description, an SDK or a model changes.
 
 - **A phone that controls Claude Code keeps the computer's files and MCP servers.** The computer has to stay on. It needs a paid plan, not an API key, and the conversation is stored with Anthropic while connected. [Remote Control](https://code.claude.com/docs/en/remote-control)
 - **A cloud session of Claude Code runs on Anthropic's machines** and goes on when your computer is off. It can use your connectors. [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web)
+- **Connectors work in cloud sessions and in local ones.** With a Claude account they are there in Claude Code without setting up anything more. That a connector of your own works in a cloud session is implied by the docs and not said outright. [MCP](https://code.claude.com/docs/en/mcp)
 - **Connectors reach a server from Anthropic's cloud, on every client,** so it has to be on the public internet. A private tunnel exists only for organizations on Enterprise. [Custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 - **A cloud session can use a folder on your computer** through Claude Desktop. Whether it could reach Stem that way isn't stated. [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web)
 
@@ -315,6 +325,8 @@ The third step runs again when a tool description, an SDK or a model changes.
 
 - ACP works with Claude Code, Codex, Gemini CLI and GitHub Copilot CLI. Listing and resuming sessions is optional in its first version, and required in the draft of its second. [Agents](https://agentclientprotocol.com/get-started/agents.md) · [Session list](https://agentclientprotocol.com/protocol/v1/session-list)
 - Codex offers a local server for other apps, with sign-in through ChatGPT and a list of stored conversations. [App server](https://learn.chatgpt.com/docs/app-server)
+- Zotero warns that keeping its database in a synced folder is extremely likely to damage it. [Zotero](https://www.zotero.org/support/kb/data_directory_in_cloud_storage_folder)
+- Cloudflare's free plan includes small servers with an SQLite database of their own, and MCP. A candidate, not compared with others. [Cloudflare](https://blog.cloudflare.com/building-ai-agents-with-mcp-authn-authz-and-durable-objects/)
 - Google blocks its sign-in in embedded web pages, in apps on computers too. [Explanation](https://browserinsight.net/blog/google-sign-in-disallowed-useragent)
 - Adding a web page to a Tauri window needs a feature marked unstable. Nothing was found on phones. [Webview](https://v2.tauri.app/reference/javascript/api/namespacewebview/)
 - OpenCode speaks ACP, and uses the MCP servers from its own settings. [ACP support](https://opencode.ai/en/docs/acp)
@@ -329,4 +341,4 @@ The third step runs again when a tool description, an SDK or a model changes.
 
 - **Requires:** Tech Stack, because it decides the language of the core and how a local part is shipped. Storage, because a change and its effect are saved together.
 - **Required by:** AI.
-- **Informs:** whether an AI can read and add to a board in the first version, in [TASKS.md](../../../TASKS.md) `#1.1`.
+- **Informs:** how an AI connects to Stem in the first version, in [TASKS.md](../../../TASKS.md) `#1.1`.
