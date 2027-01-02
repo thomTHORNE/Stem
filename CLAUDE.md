@@ -16,6 +16,7 @@ Stem/
 │   ├── Data Model.md  ← every record Stem keeps
 │   ├── Features/      ← what each feature does
 │   ├── Architecture/  ← technical decisions and why
+│   │   └── Modules/   ← what each module is for, one file each
 │   └── Integrations/  ← detail for outside systems
 ├── Research/          ← ideas developed in parallel to the Spec
 └── Lab/               ← throwaway code that answers questions
@@ -89,6 +90,22 @@ Every file in `Features/` has these parts:
 3. **States:** the states it can be in, and whether each is stored or worked out
 4. **Constraints:** hard limits
 5. **Edge cases:** a table of scenario and behavior
+
+### Module format
+
+Stem is [built from modules](Spec/Architecture/Architecture.md#built-from-modules). Every file in `Architecture/Modules/` has these parts:
+
+1. **Purpose:** why it exists
+2. **Role:** what it does, and what it doesn't
+3. **Place:** where it runs, and what it talks to
+4. **Depends on:** what it can't work without
+5. **Affects:** what a change to it reaches
+6. **If it fails:** what stops, and what goes on
+7. **Upkeep:** how much work it is to keep
+8. **Risks:** a table of risk and answer
+9. **Not yet specified:** what is still open
+
+A new module states why it is split off, and is added to the overview in the same edit.
 
 ### Writing rules
 

@@ -39,4 +39,12 @@ You never meet these words while using Stem.
 
 | Term | Means | Not to be confused with |
 |---|---|---|
+| **[Module](Architecture/Architecture.md#built-from-modules)** | A part of Stem with one purpose and a clear boundary, such as the app or the server. | [Plugin](Architecture/Modules/Plugins.md), which adds to Stem. All plugins together are one module |
+| **[Contract](Architecture/Architecture.md#built-from-modules)** | The agreed list of what one module may ask of another. | |
+| **[Core](Architecture/Modules/Core.md)** | The module that knows what a board is and how it may change. | The app, which you see |
+| **[Design system](Architecture/Modules/Design%20System.md)** | The design and the interface parts that Stem, plugins and other projects share. | A pattern's design, which is its own |
+| **[AI connection](Architecture/Modules/AI%20Connection.md)** | The door through which an AI reaches your boards. | Runner, which brings a chat into Stem |
+| **[Server](Architecture/Modules/Server.md)** | The module online where your devices and an AI meet. | |
+| **[Runner](Architecture/Modules/Runner.md)** | The small program that connects an agent program to Stem. | The agent program, which does the work |
+| **[Agent program](Architecture/Modules/Runner.md)** | A program that runs an AI on a computer, such as Claude Code. Not part of Stem. | |
 | **[Plugin](Architecture/Architecture.md#core-and-plugins)** | What a layout and a pattern both are underneath: a part that connects to Stem's core. | |
