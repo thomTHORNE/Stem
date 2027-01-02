@@ -115,6 +115,16 @@ Proposal: a small server of your own that holds your boards readable. The user's
 - **The change core runs on the server as well,** with the same rules as in the app. That favours one language for both.
 - **The price:** you and the host can read your boards. Nothing in the Lens forbids that, as long as you agree to it knowingly.
 
+**What the server is.** A computer that is always on and online, usually a rented one.
+
+| Kind | Upkeep | A runner on it |
+|---|---|---|
+| **A small rented Linux machine** | Updates | Possible |
+| **A ready-made service,** such as Cloudflare | None | Not possible |
+| **A computer at home** | All of it | Possible |
+
+Proposal: the Linux machine. It keeps every route open and isn't tied to one provider. Prices were not compared.
+
 A synced folder such as Google Drive is no place for the database itself. It copies whole files and doesn't know that one is open, so devices can overwrite each other or damage the file. It does suit backups.
 
 ### Approving from a phone
@@ -124,9 +134,9 @@ Approval is given only in Stem. When you control a session from a phone, a chang
 ### Order
 
 1. **A small server of your own** brings sync, an AI in the cloud, an app on your computer, and a phone that controls a session. The chat stays in the AI's app.
-2. **The hosted harness,** with a [runner](#a-runner) on your computer, brings a chat that Stem draws on every device.
-3. **A runner on your server** keeps that chat going with your computer off.
-4. **The browser window,** if the test passes, shows the AI app's own cloud sessions in Stem.
+2. **The browser window,** if the test passes, shows the AI app's own cloud sessions in Stem. The provider keeps running them.
+3. **The hosted harness,** with a [runner](#a-runner) on your computer, brings a chat that Stem draws on every device, for local sessions.
+4. **A runner on your server,** only if the browser window isn't enough for cloud sessions.
 5. **Local MCP** adds working offline, with a local model.
 
 The user's workflow works from the first step on, through the AI's own app. So the chat can take its time.
@@ -170,7 +180,7 @@ The phone never runs the AI. It shows the chat, as the computers do. Where the r
 | **Anthropic's service for apps,** Managed Agents | Yes | API key | Only Claude, in beta |
 | **Claude's own cloud sessions** | Yes | Your subscription | Not for a chat in Stem. They can be started and sent a message, but no documented way to list or read them was found |
 
-Proposal: one runner, first on the computer and then on the server. The server then has to be one that can run programs.
+Proposal: a runner on the computer, for local sessions. For cloud sessions, the browser window comes first, because a runner on the server rebuilds what the provider already runs: fresh workspaces, sessions kept apart, and upkeep.
 
 **Artifacts** are kept on the server, so every device can list them.
 
