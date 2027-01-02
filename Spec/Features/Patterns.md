@@ -79,7 +79,6 @@ This holds for layouts too.
 
 - **Most** need no setup. You paste a link, Stem fetches the preview and the bookmark shows it. Pasting is your consent, and only the address is sent.
 - **Those that rely on a service,** such as a map, share something with it by being used. Stem tells you once, the first time you use one.
-- **AI patterns** need real access, such as files, the web and tools. Their rules are not yet specified.
 
 ## States
 

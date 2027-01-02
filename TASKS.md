@@ -77,8 +77,17 @@ Waits on research: AI.
 
 ### `#5` Patterns · [Spec/Features/Patterns.md](Spec/Features/Patterns.md)
 
-- [ ] **`#5.1` The rules for AI patterns are not specified**
+- [ ] **`#5.1` Idea and Learning are not designed**
     `GAP`
 
-- [ ] **`#5.2` Idea and Learning are not designed**
+### `#6` AI · [Research/AI/AI.md](Research/AI/AI.md)
+
+- [ ] **`#6.1` What an AI may access, and how you grant it**
     `GAP`
+
+    AI is not a pattern: it comes with Stem and isn't made of items.
+
+- [ ] **`#6.2` How the chat, sessions and artifacts look, and where they sit**
+    `GAP`
+
+    Waits for the design of the interface. The architecture doesn't depend on it.

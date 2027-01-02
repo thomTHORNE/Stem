@@ -17,6 +17,8 @@ A general way to display a form. Layouts come with Stem and work for any kind of
 
 An item starts as a card. Its layout counts while it stands on a board. Inside a database, the layout of the view decides how it is drawn.
 
+**A pattern's design wins.** An item with a [pattern](Patterns.md) looks the way the pattern says, and its layout waits underneath.
+
 ### Switching
 
 Switching the layout changes how something looks, and nothing about the thought.
@@ -55,4 +57,5 @@ None. Which layout something has is part of the item or the view.
 | Scenario | Behavior |
 |---|---|
 | A grouped view switches to a layout with no use for groups | The grouping is kept, and is there again when you switch back |
+| An item's pattern isn't there | The item shows in its layout |
 | An item laid out as a bookmark moves into a database | The view draws it. Back on a board, it is a bookmark again |
